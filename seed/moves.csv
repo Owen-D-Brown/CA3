@@ -1,0 +1,593 @@
+id,name,type,power,stat_type,description
+1,absorb,Grass,20,Special,Drains half the damage inflicted to heal the user.
+2,acid,Poison,40,Special,Has a chance to lower the target’s Special Defense by one stage.
+3,acid-armor,Poison,0,Status,Raises the user’s Defense by two stages.
+4,acid-spray,Poison,40,Special,Lowers the target’s Special Defense by two stages.
+5,acrobatics,Flying,55,Physical,Has double power if the user has no held item.
+6,acupressure,Normal,0,Status,Raises one of a friendly Pokémon’s stats at random by two stages.
+7,aerial-ace,Flying,60,Physical,Never misses.
+8,after-you,Normal,0,Status,Makes the target act next this turn.
+9,agility,Psychic,0,Status,Raises the user’s Speed by two stages.
+10,air-cutter,Flying,60,Special,Has an increased chance for a critical hit.
+11,air-slash,Flying,75,Special,Has a chance to make the target flinch.
+12,alluring-voice,Fairy,80,Special,The user attacks the target using its angelic voice. This also confuses the target if its stats have been boosted during the turn.
+13,ally-switch,Psychic,0,Status,User switches places with the friendly Pokémon opposite it.
+14,amnesia,Psychic,0,Status,Raises the user’s Special Defense by two stages.
+15,ancient-power,Rock,60,Special,Has a chance to raise all of the user’s stats by one stage.
+16,aqua-jet,Water,40,Physical,Inflicts regular damage with no additional effect.
+17,aqua-ring,Water,0,Status,Restores 1/16 of the user’s max HP each turn.
+18,aqua-tail,Water,90,Physical,Inflicts regular damage with no additional effect.
+19,aromatherapy,Grass,0,Status,Cures the entire party of major status effects.
+20,assist,Normal,0,Status,Randomly selects and uses one of the trainer’s other Pokémon’s moves.
+21,assurance,Dark,60,Physical,Power is doubled if the target has already received damage this turn.
+22,astonish,Ghost,30,Physical,Has a chance to make the target flinch.
+23,attract,Normal,0,Status,"Target falls in love if it has the opposite gender, and has a 50% chance to refuse attacking the user."
+24,aura-sphere,Fighting,80,Special,Never misses.
+25,aurora-beam,Ice,65,Special,Has a chance to lower the target’s Attack by one stage.
+26,aurora-veil,Ice,0,Status,"Reduces damage five turns, but must be used during hail."
+27,autotomize,Steel,0,Status,Raises the user’s Speed by two stages and halves the user’s weight.
+28,avalanche,Ice,60,Physical,Inflicts double damage if the user takes damage before attacking this turn.
+29,axe-kick,Fighting,120,Physical,"The user attacks by kicking up into the air and slamming its heel down upon the target. This may also confuse the target. If it misses, the user takes damage instead."
+30,baby-doll-eyes,Fairy,0,Status,Lowers the target’s Attack by one stage.
+31,barrage,Normal,15,Physical,Hits 2-5 times in one turn.
+32,barrier,Psychic,0,Status,Raises the user’s Defense by two stages.
+33,baton-pass,Normal,0,Status,Allows the trainer to switch out the user and pass effects along to its replacement.
+34,beat-up,Dark,0,Physical,Hits once for every conscious Pokémon the trainer has.
+35,belch,Poison,120,Special,Can only be used after the user has eaten a berry.
+36,belly-drum,Normal,0,Status,User pays half its max HP to max out its Attack.
+37,bestow,Normal,0,Status,Gives the user’s held item to the target.
+38,bide,Normal,0,Physical,"User waits for two turns, then hits back for twice the damage it took."
+39,bind,Normal,15,Physical,Prevents the target from fleeing and inflicts damage for 2-5 turns.
+40,bite,Dark,60,Physical,Has a chance to make the target flinch.
+41,blast-burn,Fire,150,Special,User foregoes its next turn to recharge.
+42,blaze-kick,Fire,85,Physical,Has an increased chance for a critical hit and a chance to burn the target.
+43,blizzard,Ice,110,Special,Has a chance to freeze the target.
+44,block,Normal,0,Status,Prevents the target from leaving battle.
+45,body-press,Fighting,80,Physical,"Damage is calculated using the user's Defense stat as its Attack, including stat stage changes. "
+46,body-slam,Normal,85,Physical,Has a chance to paralyze the target.
+47,bone-club,Ground,65,Physical,Has a chance to make the target flinch.
+48,bone-rush,Ground,25,Physical,Hits 2-5 times in one turn.
+49,bonemerang,Ground,50,Physical,Hits twice in one turn.
+50,bounce,Flying,85,Physical,"User bounces high into the air, dodging all attacks, and hits next turn."
+51,brave-bird,Flying,120,Physical,User receives 1/3 the damage inflicted in recoil.
+52,breaking-swipe,Dragon,60,Physical,Lowers the target’s Attack by one stage after inflicting damage.
+53,brick-break,Fighting,75,Physical,Destroys Reflect and Light Screen.
+54,brine,Water,65,Special,Has double power against Pokémon that have less than half their max HP remaining.
+55,brutal-swing,Dark,60,Physical,Inflicts regular damage with no additional effect.
+56,bubble,Water,40,Special,Has a chance to lower the target’s Speed by one stage.
+57,bubble-beam,Water,65,Special,Has a chance to lower the target’s Speed by one stage.
+58,bug-bite,Bug,60,Physical,"If target has a berry, inflicts double damage and uses the berry."
+59,bug-buzz,Bug,90,Special,Has a chance to lower the target’s Special Defense by one stage.
+60,bulk-up,Fighting,0,Status,Raises the user’s Attack and Defense by one stage.
+61,bulldoze,Ground,60,Physical,Has a chance to lower the target’s Speed by one stage.
+62,bullet-punch,Steel,40,Physical,Inflicts regular damage with no additional effect.
+63,bullet-seed,Grass,25,Physical,Hits 2-5 times in one turn.
+64,burn-up,Fire,130,Special,Removes the user’s Fire type after inflicting damage.
+65,burning-jealousy,Fire,70,Special,Burns the target if it had a state stage raise this turn.
+66,calm-mind,Psychic,0,Status,Raises the user’s Special Attack and Special Defense by one stage.
+67,camouflage,Normal,0,Status,User’s type changes to match the terrain.
+68,captivate,Normal,0,Status,Lowers the target’s Special Attack by two stages if it’s the opposite gender.
+69,charge,Electric,0,Status,Raises the user’s Special Defense by one stage.  User’s Electric moves have doubled power next turn.
+70,charge-beam,Electric,50,Special,Has a chance to raise the user’s Special Attack by one stage.
+71,charm,Fairy,0,Status,Lowers the target’s Attack by two stages.
+72,chilling-water,Water,50,Special,The user attacks the target by showering it with water that’s so cold it saps the target’s power. This also lowers the target’s Attack stat.
+73,chip-away,Normal,70,Physical,Ignores the target’s stat modifiers.
+74,circle-throw,Fighting,60,Physical,Ends wild battles.  Forces trainers to switch Pokémon.
+75,clamp,Water,35,Physical,Prevents the target from fleeing and inflicts damage for 2-5 turns.
+76,clear-smog,Poison,50,Special,Removes all of the target’s stat modifiers.
+77,close-combat,Fighting,120,Physical,Lowers the user’s Defense and Special Defense by one stage after inflicting damage.
+78,coaching,Fighting,0,Status,Raises the target's Attack and Defense by 1 stage. Fails if there is no ally adjacent to the user.
+79,coil,Poison,0,Status,"Raises the user’s Attack, Defense, and accuracy by one stage each."
+80,comet-punch,Normal,18,Physical,Hits 2-5 times in one turn.
+81,confide,Normal,0,Status,Lowers the target’s Special Attack by one stage.
+82,confuse-ray,Ghost,0,Status,Confuses the target.
+83,confusion,Psychic,50,Special,Has a chance to confuse the target.
+84,constrict,Normal,10,Physical,Has a chance to lower the target’s Speed by one stage.
+85,conversion,Normal,0,Status,User’s type changes to the type of one of its moves at random.
+86,conversion-2,Normal,0,Status,Changes the user’s type to a random type either resistant or immune to the last move used against it.
+87,copycat,Normal,0,Status,Uses the target’s last used move.
+88,corrosive-gas,Poison,0,Status,Target drops its held item.
+89,cosmic-power,Psychic,0,Status,Raises the user’s Defense and Special Defense by one stage.
+90,counter,Fighting,0,Physical,Inflicts twice the damage the user received from the last physical hit it took.
+91,covet,Normal,60,Physical,Takes the target’s item.
+92,crabhammer,Water,100,Physical,Has an increased chance for a critical hit.
+93,cross-chop,Fighting,100,Physical,Has an increased chance for a critical hit.
+94,cross-poison,Poison,70,Physical,Has an increased chance for a critical hit and a chance to poison the target.
+95,crunch,Dark,80,Physical,Has a chance to lower the target’s Defense by one stage.
+96,crush-claw,Normal,75,Physical,Has a chance to lower the target’s Defense by one stage.
+97,curse,Ghost,0,Status,Ghosts pay half their max HP to hurt the target every turn.  Others decrease Speed but raise Attack and Defense.
+98,cut,Normal,50,Physical,Inflicts regular damage with no additional effect.
+99,dark-pulse,Dark,80,Special,Has a chance to make the target flinch.
+100,darkest-lariat,Dark,85,Physical,Ignores the target’s stat modifiers.
+101,dazzling-gleam,Fairy,80,Special,Inflicts regular damage with no additional effect.
+102,defense-curl,Normal,0,Status,Raises user’s Defense by one stage.
+103,defog,Flying,0,Status,Lowers the target’s evasion by one stage.  Removes field effects from the enemy field.
+104,destiny-bond,Ghost,0,Status,"If the user faints this turn, the target automatically will, too."
+105,detect,Fighting,0,Status,Prevents any moves from hitting the user this turn.
+106,dig,Ground,80,Physical,"User digs underground, dodging all attacks, and hits next turn."
+107,disable,Normal,0,Status,Disables the target’s last used move for 1-8 turns.
+108,disarming-voice,Fairy,40,Special,Never misses.
+109,discharge,Electric,80,Special,Has a chance to paralyze the target.
+110,dive,Water,80,Physical,"User dives underwater, dodging all attacks, and hits next turn."
+111,dizzy-punch,Normal,70,Physical,Has a chance to confuse the target.
+112,double-edge,Normal,120,Physical,User receives 1/3 the damage inflicted in recoil.
+113,double-hit,Normal,35,Physical,Hits twice in one turn.
+114,double-kick,Fighting,30,Physical,Hits twice in one turn.
+115,double-slap,Normal,15,Physical,Hits 2-5 times in one turn.
+116,double-team,Normal,0,Status,Raises the user’s evasion by one stage.
+117,draco-meteor,Dragon,130,Special,Lowers the user’s Special Attack by two stages after inflicting damage.
+118,dragon-breath,Dragon,60,Special,Has a chance to paralyze the target.
+119,dragon-cheer,Dragon,0,Status,The user raises its allies’ morale with a draconic cry so that their future attacks have a heightened chance of landing critical hits. This rouses Dragon types more.
+120,dragon-claw,Dragon,80,Physical,Inflicts regular damage with no additional effect.
+121,dragon-dance,Dragon,0,Status,Raises the user’s Attack and Speed by one stage.
+122,dragon-pulse,Dragon,85,Special,Inflicts regular damage with no additional effect.
+123,dragon-rage,Dragon,0,Special,Inflicts 40 points of damage.
+124,dragon-rush,Dragon,100,Physical,Has a chance to make the target flinch.
+125,dragon-tail,Dragon,60,Physical,Ends wild battles.  Forces trainers to switch Pokémon.
+126,drain-punch,Fighting,75,Physical,Drains half the damage inflicted to heal the user.
+127,draining-kiss,Fairy,50,Special,Drains 75% of the damage inflicted to heal the user.
+128,dream-eater,Psychic,100,Special,Only works on sleeping Pokémon.  Drains half the damage inflicted to heal the user.
+129,drill-peck,Flying,80,Physical,Inflicts regular damage with no additional effect.
+130,drill-run,Ground,80,Physical,Has an increased chance for a critical hit.
+131,dual-chop,Dragon,40,Physical,Hits twice in one turn.
+132,dual-wingbeat,Flying,40,Physical,Hits twice in one turn.
+133,dynamic-punch,Fighting,100,Physical,Has a chance to confuse the target.
+134,earth-power,Ground,90,Special,Has a chance to lower the target’s Special Defense by one stage.
+135,earthquake,Ground,100,Physical,Inflicts regular damage and can hit Dig users.
+136,echoed-voice,Normal,40,Special,"Power increases by 100% for each consecutive use by any friendly Pokémon, to a maximum of 200."
+137,eerie-impulse,Electric,0,Status,Lowers the target’s Special Attack by two stages.
+138,egg-bomb,Normal,100,Physical,Inflicts regular damage with no additional effect.
+139,electric-terrain,Electric,0,Status,"For five turns, prevents all Pokémon on the ground from sleeping and strengthens their Electric moves to 1.5× their power."
+140,electro-ball,Electric,0,Special,"Power is higher when the user has greater Speed than the target, up to a maximum of 150."
+141,electroweb,Electric,55,Special,Lowers the target’s Speed by one stage.
+142,embargo,Dark,0,Status,Target cannot use held items.
+143,ember,Fire,40,Special,Has a chance to burn the target.
+144,encore,Normal,0,Status,Forces the target to repeat its last used move every turn for 2 to 6 turns.
+145,endeavor,Normal,0,Physical,Lowers the target’s HP to equal the user’s.
+146,endure,Normal,0,Status,Prevents the user’s HP from lowering below 1 this turn.
+147,energy-ball,Grass,90,Special,Has a chance to lower the target’s Special Defense by one stage.
+148,entrainment,Normal,0,Status,Copies the user’s ability onto the target.
+149,expanding-force,Psychic,80,Special,"If Psychic Terrain is active and the user is grounded, this move hits all opposing Pokemon and has its power incrased by 50%."
+150,explosion,Normal,250,Physical,User faints.
+151,extrasensory,Psychic,80,Special,Has a chance to make the target flinch.
+152,extreme-speed,Normal,80,Physical,Inflicts regular damage with no additional effect.
+153,facade,Normal,70,Physical,"Power doubles if user is burned, paralyzed, or poisoned."
+154,fairy-wind,Fairy,40,Special,Inflicts regular damage with no additional effect.
+155,fake-out,Normal,40,Physical,Can only be used as the first move after the user enters battle.  Causes the target to flinch.
+156,fake-tears,Dark,0,Status,Lowers the target’s Special Defense by two stages.
+157,false-swipe,Normal,40,Physical,Cannot lower the target’s HP below 1.
+158,feather-dance,Flying,0,Status,Lowers the target’s Attack by two stages.
+159,feint,Normal,30,Physical,Hits through Protect and Detect.
+160,feint-attack,Dark,60,Physical,Never misses.
+161,fell-stinger,Bug,50,Physical,Raises the user’s Attack by two stages if it KOs the target.
+162,final-gambit,Fighting,0,Special,Inflicts damage equal to the user’s remaining HP.  User faints.
+163,fire-blast,Fire,110,Special,Has a chance to burn the target.
+164,fire-fang,Fire,65,Physical,Has a chance to burn the target and a chance to make the target flinch.
+165,fire-pledge,Fire,80,Special,"With Water Pledge, doubles the effect chance of friendly Pokémon’s moves for four turns."
+166,fire-punch,Fire,75,Physical,Has a chance to burn the target.
+167,fire-spin,Fire,35,Special,Prevents the target from fleeing and inflicts damage for 2-5 turns.
+168,first-impression,Bug,90,Physical,Can only be used as the first move after the user enters battle.
+169,fissure,Ground,0,Physical,Causes a one-hit KO.
+170,flail,Normal,0,Physical,"Inflicts more damage when the user has less HP remaining, with a maximum of 200 power."
+171,flame-burst,Fire,70,Special,Deals splash damage to Pokémon next to the target.
+172,flame-charge,Fire,50,Physical,Inflicts regular damage.  Raises the user’s Speed by one stage.
+173,flame-wheel,Fire,60,Physical,Has a chance to burn the target.  Lets frozen Pokémon thaw themselves.
+174,flamethrower,Fire,90,Special,Has a chance to burn the target.
+175,flare-blitz,Fire,120,Physical,User takes 1/3 the damage inflicted in recoil.  Has a chance to burn the target.
+176,flash,Normal,0,Status,Lowers the target’s accuracy by one stage.
+177,flash-cannon,Steel,80,Special,Has a chance to lower the target’s Special Defense by one stage.
+178,flatter,Dark,0,Status,Raises the target’s Special Attack by one stage and confuses the target.
+179,fling,Dark,0,Physical,Throws held item at the target; power depends on the item.
+180,flip-turn,Water,60,Physical,User must switch out after attacking.
+181,fly,Flying,90,Physical,"User flies high into the air, dodging all attacks, and hits next turn."
+182,focus-blast,Fighting,120,Special,Has a chance to lower the target’s Special Defense by one stage.
+183,focus-energy,Normal,0,Status,Increases the user’s chance to score a critical hit.
+184,focus-punch,Fighting,150,Physical,"If the user takes damage before attacking, the attack is canceled."
+185,follow-me,Normal,0,Status,Redirects the target’s single-target effects to the user for this turn.
+186,foresight,Normal,0,Status,"Forces the target to have no Evade, and allows it to be hit by Normal and Fighting moves even if it’s a Ghost."
+187,foul-play,Dark,95,Physical,Calculates damage with the target’s attacking stat.
+188,freeze-dry,Ice,70,Special,Super-effective against Water.
+189,frenzy-plant,Grass,150,Special,User foregoes its next turn to recharge.
+190,frost-breath,Ice,60,Special,Always scores a critical hit.
+191,frustration,Normal,0,Physical,"Power increases as happiness decreases, up to a maximum of 102."
+192,fury-attack,Normal,15,Physical,Hits 2-5 times in one turn.
+193,fury-cutter,Bug,40,Physical,"Power doubles every turn this move is used in succession after the first, maxing out after five turns."
+194,fury-swipes,Normal,18,Physical,Hits 2-5 times in one turn.
+195,future-sight,Psychic,120,Special,Hits the target two turns later.
+196,gastro-acid,Poison,0,Status,Nullifies target’s ability until it leaves battle.
+197,giga-drain,Grass,75,Special,Drains half the damage inflicted to heal the user.
+198,giga-impact,Normal,150,Physical,User foregoes its next turn to recharge.
+199,glare,Normal,0,Status,Paralyzes the target.
+200,grass-knot,Grass,0,Special,"Inflicts more damage to heavier targets, with a maximum of 120 power."
+201,grass-pledge,Grass,80,Special,"With Fire Pledge, damages opposing Pokémon for 1/8 their max HP every turn for four turns."
+202,grass-whistle,Grass,0,Status,Puts the target to sleep.
+203,grassy-glide,Grass,55,Physical,"If Grassy Terrain is active and the user is grounded, this move has has its priority increased by 1."
+204,grassy-terrain,Grass,0,Status,"For five turns, heals all Pokémon on the ground for 1/16 max HP each turn and strengthens their Grass moves to 1.5× their power."
+205,gravity,Psychic,0,Status,Disables moves and immunities that involve flying or levitating for five turns.
+206,growl,Normal,0,Status,Lowers the target’s Attack by one stage.
+207,growth,Normal,0,Status,Raises the user’s Attack and Special Attack by one stage.
+208,grudge,Ghost,0,Status,"If the user faints this turn, the PP of the move that fainted it drops to 0."
+209,guard-split,Psychic,0,Status,Averages Defense and Special Defense with the target.
+210,guard-swap,Psychic,0,Status,User swaps Defense and Special Defense changes with the target.
+211,guillotine,Normal,0,Physical,Causes a one-hit KO.
+212,gunk-shot,Poison,120,Physical,Has a chance to poison the target.
+213,gust,Flying,40,Special,Inflicts regular damage and can hit Pokémon in the air.
+214,gyro-ball,Steel,0,Physical,"Power raises when the user has lower Speed, up to a maximum of 150."
+215,hail,Ice,0,Status,Changes the weather to a hailstorm for five turns.
+216,hammer-arm,Fighting,100,Physical,Lowers user’s Speed by one stage.
+217,hard-press,Steel,0,Physical,"The target is crushed with an arm, a claw, or the like to inflict damage. The more HP the target has left, the greater the move’s power."
+218,harden,Normal,0,Status,Raises the user’s Defense by one stage.
+219,haze,Ice,0,Status,"Resets all Pokémon’s stats, accuracy, and evasion."
+220,head-smash,Rock,150,Physical,User receives 1/2 the damage inflicted in recoil.
+221,headbutt,Normal,70,Physical,Has a chance to make the target flinch.
+222,heal-bell,Normal,0,Status,Cures the entire party of major status effects.
+223,heal-pulse,Psychic,0,Status,Heals the target for half its max HP.
+224,healing-wish,Psychic,0,Status,User faints.  Its replacement has its HP fully restored and any major status effect removed.
+225,heart-stamp,Psychic,60,Physical,Has a chance to make the target flinch.
+226,heat-crash,Fire,0,Physical,"Power is higher when the user weighs more than the target, up to a maximum of 120."
+227,heat-wave,Fire,95,Special,Has a chance to burn the target.
+228,heavy-slam,Steel,0,Physical,"Power is higher when the user weighs more than the target, up to a maximum of 120."
+229,helping-hand,Normal,0,Status,Ally’s next move inflicts half more damage.
+230,hex,Ghost,65,Special,Has double power if the target has a major status ailment.
+231,hidden-power,Normal,60,Special,Power and type depend upon user’s IVs.  Power can range from 30 to 70.
+232,high-horsepower,Ground,95,Physical,Inflicts regular damage with no additional effect.
+233,high-jump-kick,Fighting,130,Physical,"If the user misses, it takes half the damage it would have inflicted in recoil."
+234,hone-claws,Dark,0,Status,Raises the user’s Attack and accuracy by one stage.
+235,horn-attack,Normal,65,Physical,Inflicts regular damage with no additional effect.
+236,horn-drill,Normal,0,Physical,Causes a one-hit KO.
+237,howl,Normal,0,Status,Raises the user’s Attack by one stage.
+238,hurricane,Flying,110,Special,Has a chance to confuse the target.
+239,hydro-cannon,Water,150,Special,User foregoes its next turn to recharge.
+240,hydro-pump,Water,110,Special,Inflicts regular damage with no additional effect.
+241,hyper-beam,Normal,150,Special,User foregoes its next turn to recharge.
+242,hyper-fang,Normal,80,Physical,Has a chance to make the target flinch.
+243,hyper-voice,Normal,90,Special,Inflicts regular damage with no additional effect.
+244,hypnosis,Psychic,0,Status,Puts the target to sleep.
+245,ice-ball,Ice,30,Physical,"Power doubles every turn this move is used in succession after the first, resetting after five turns."
+246,ice-beam,Ice,90,Special,Has a chance to freeze the target.
+247,ice-fang,Ice,65,Physical,Has a chance to freeze the target and a chance to make the target flinch.
+248,ice-punch,Ice,75,Physical,Has a chance to freeze the target.
+249,ice-shard,Ice,40,Physical,Inflicts regular damage with no additional effect.
+250,ice-spinner,Ice,80,Physical,"The user covers its feet in thin ice and twirls around, slamming into the target. This move’s spinning motion also destroys the terrain."
+251,icicle-crash,Ice,85,Physical,Has a chance to make the target flinch.
+252,icicle-spear,Ice,25,Physical,Hits 2-5 times in one turn.
+253,icy-wind,Ice,55,Special,Has a chance to lower the target’s Speed by one stage.
+254,imprison,Psychic,0,Status,Prevents the target from using any moves that the user also knows.
+255,incinerate,Fire,60,Special,Destroys the target’s held berry.
+256,inferno,Fire,100,Special,Has a chance to burn the target.
+257,infestation,Bug,20,Special,Prevents the target from fleeing and inflicts damage for 2-5 turns.
+258,ingrain,Grass,0,Status,Prevents the user from leaving battle.  User regains 1/16 of its max HP every turn.
+259,iron-defense,Steel,0,Status,Raises the user’s Defense by two stages.
+260,iron-head,Steel,80,Physical,Has a chance to make the target flinch.
+261,iron-tail,Steel,100,Physical,Has a chance to lower the target’s Defense by one stage.
+262,jump-kick,Fighting,100,Physical,"If the user misses, it takes half the damage it would have inflicted in recoil."
+263,karate-chop,Fighting,50,Physical,Has an increased chance for a critical hit.
+264,kinesis,Psychic,0,Status,Lowers the target’s accuracy by one stage.
+265,knock-off,Dark,65,Physical,Target drops its held item.
+266,laser-focus,Normal,0,Status,Guarantees a critical hit with the user’s next move.
+267,lash-out,Dark,75,Physical,Power doubles if the user had a stat stage lowered this turn.
+268,last-resort,Normal,140,Physical,Can only be used after all of the user’s other moves have been used.
+269,lava-plume,Fire,80,Special,Has a chance to burn the target.
+270,leaf-blade,Grass,90,Physical,Has an increased chance for a critical hit.
+271,leaf-storm,Grass,130,Special,Lowers the user’s Special Attack by two stages after inflicting damage.
+272,leaf-tornado,Grass,65,Special,Has a chance to lower the target’s accuracy by one stage.
+273,leech-life,Bug,80,Physical,Drains half the damage inflicted to heal the user.
+274,leech-seed,Grass,0,Status,"Seeds the target, stealing HP from it every turn."
+275,leer,Normal,0,Status,Lowers the target’s Defense by one stage.
+276,lick,Ghost,30,Physical,Has a chance to paralyze the target.
+277,life-dew,Water,0,Status,"Each Pokemon on the user's side restores 1/4 of its maximum HP, rounded half up."
+278,light-screen,Psychic,0,Status,Reduces damage from special attacks by 50% for five turns.
+279,liquidation,Water,85,Physical,Has a chance to lower the target’s Defense by one stage.
+280,lock-on,Normal,0,Status,Ensures that the user’s next move will hit the target.
+281,lovely-kiss,Normal,0,Status,Puts the target to sleep.
+282,low-kick,Fighting,0,Physical,"Inflicts more damage to heavier targets, with a maximum of 120 power."
+283,low-sweep,Fighting,65,Physical,Lowers the target’s Speed by one stage.
+284,lucky-chant,Normal,0,Status,Prevents the target from scoring critical hits for five turns.
+285,lunge,Bug,80,Physical,Lowers the target’s Attack by one stage after inflicting damage.
+286,mach-punch,Fighting,40,Physical,Inflicts regular damage with no additional effect.
+287,magic-coat,Psychic,0,Status,Reflects back the first effect move used on the user this turn.
+288,magic-room,Psychic,0,Status,Negates held items for five turns.
+289,magical-leaf,Grass,60,Special,Never misses.
+290,magnet-bomb,Steel,60,Physical,Never misses.
+291,magnet-rise,Electric,0,Status,User is immune to Ground moves and effects for five turns.
+292,magnetic-flux,Electric,0,Status,Raises the Defense and Special Defense of all friendly Pokémon with Plus or Minus by one stage.
+293,magnitude,Ground,0,Physical,Power varies randomly from 10 to 150.
+294,me-first,Normal,0,Status,"Uses the target’s move against it before it attacks, with power increased by half."
+295,mean-look,Normal,0,Status,Prevents the target from leaving battle.
+296,meditate,Psychic,0,Status,Raises the user’s Attack by one stage.
+297,mega-drain,Grass,40,Special,Drains half the damage inflicted to heal the user.
+298,mega-kick,Normal,120,Physical,Inflicts regular damage with no additional effect.
+299,mega-punch,Normal,80,Physical,Inflicts regular damage with no additional effect.
+300,megahorn,Bug,120,Physical,Inflicts regular damage with no additional effect.
+301,memento,Dark,0,Status,Lowers the target’s Attack and Special Attack by two stages.  User faints.
+302,metal-burst,Steel,0,Physical,Strikes back at the last Pokémon to hit the user this turn with 1.5× the damage.
+303,metal-claw,Steel,50,Physical,Has a chance to raise the user’s Attack by one stage.
+304,metal-sound,Steel,0,Status,Lowers the target’s Special Defense by two stages.
+305,meteor-beam,Rock,120,Special,Requires a turn to charge before attacking. Raises the users Special Attack by 1 stage after the first turn.
+306,meteor-mash,Steel,90,Physical,Has a chance to raise the user’s Attack by one stage.
+307,metronome,Normal,0,Status,Randomly selects and uses any move in the game.
+308,mimic,Normal,0,Status,Copies the target’s last used move.
+309,mind-reader,Normal,0,Status,Ensures that the user’s next move will hit the target.
+310,minimize,Normal,0,Status,Raises the user’s evasion by two stages.
+311,miracle-eye,Psychic,0,Status,"Forces the target to have no evasion, and allows it to be hit by Psychic moves even if it’s Dark."
+312,mirror-coat,Psychic,0,Special,Inflicts twice the damage the user received from the last special hit it took.
+313,mirror-move,Flying,0,Status,Uses the target’s last used move.
+314,mirror-shot,Steel,65,Special,Has a chance to lower the target’s accuracy by one stage.
+315,mist,Ice,0,Status,Protects the user’s stats from being changed by enemy moves.
+316,misty-explosion,Fairy,100,Special,"If Misty Terrain is active and the user is grounded, this move has its power increased by 50%."
+317,misty-terrain,Fairy,0,Status,"For five turns, protects all Pokémon on the ground from major status ailments and confusion, and halves the power of incoming Dragon moves."
+318,moonblast,Fairy,95,Special,Has a chance to lower the target’s Special Attack by one stage.
+319,moonlight,Fairy,0,Status,Heals the user by half its max HP.  Affected by weather.
+320,morning-sun,Normal,0,Status,Heals the user by half its max HP.  Affected by weather.
+321,mud-bomb,Ground,65,Special,Has a chance to lower the target’s accuracy by one stage.
+322,mud-shot,Ground,55,Special,Has a chance to lower the target’s Speed by one stage.
+323,mud-slap,Ground,20,Special,Has a chance to lower the target’s accuracy by one stage.
+324,mud-sport,Ground,0,Status,Halves all Electric-type damage.
+325,muddy-water,Water,90,Special,Has a chance to lower the target’s accuracy by one stage.
+326,mystical-fire,Fire,75,Special,Has a chance to lower the target’s Special Attack by one stage.
+327,nasty-plot,Dark,0,Status,Raises the user’s Special Attack by two stages.
+328,natural-gift,Normal,0,Physical,Power and type depend on the held berry.
+329,nature-power,Normal,0,Status,Uses a move which depends upon the terrain.
+330,night-shade,Ghost,0,Special,Inflicts damage equal to the user’s level.
+331,night-slash,Dark,70,Physical,Has an increased chance for a critical hit.
+332,nightmare,Ghost,0,Status,Target loses 1/4 its max HP every turn as long as it’s asleep.
+333,nuzzle,Electric,20,Physical,Has a chance to paralyze the target.
+334,octazooka,Water,65,Special,Has a chance to lower the target’s accuracy by one stage.
+335,odor-sleuth,Normal,0,Status,"Forces the target to have no Evade, and allows it to be hit by Normal and Fighting moves even if it’s a Ghost."
+336,ominous-wind,Ghost,60,Special,Has a chance to raise all of the user’s stats by one stage.
+337,outrage,Dragon,120,Physical,"Hits every turn for 2-3 turns, then confuses the user."
+338,overheat,Fire,130,Special,Lowers the user’s Special Attack by two stages after inflicting damage.
+339,pain-split,Normal,0,Status,Sets the user’s and targets’s HP to the average of their current HP.
+340,pay-day,Normal,40,Physical,Scatters money on the ground worth five times the user’s level.
+341,payback,Dark,50,Physical,Power is doubled if the target has already moved this turn.
+342,peck,Flying,35,Physical,Inflicts regular damage with no additional effect.
+343,perish-song,Normal,0,Status,User and target both faint after three turns.
+344,petal-blizzard,Grass,90,Physical,Inflicts regular damage.
+345,petal-dance,Grass,120,Special,"Hits every turn for 2-3 turns, then confuses the user."
+346,phantom-force,Ghost,90,Physical,"User vanishes, dodging all attacks, and hits next turn.  Hits through Protect and Detect."
+347,pin-missile,Bug,25,Physical,Hits 2-5 times in one turn.
+348,play-nice,Normal,0,Status,Lowers the target’s Attack by one stage.
+349,play-rough,Fairy,90,Physical,Has a chance to lower the target’s Attack by one stage.
+350,pluck,Flying,60,Physical,"If target has a berry, inflicts double damage and uses the berry."
+351,poison-fang,Poison,50,Physical,Has a chance to badly poison the target.
+352,poison-gas,Poison,0,Status,Poisons the target.
+353,poison-jab,Poison,80,Physical,Has a chance to poison the target.
+354,poison-powder,Poison,0,Status,Poisons the target.
+355,poison-sting,Poison,15,Physical,Has a chance to poison the target.
+356,poison-tail,Poison,50,Physical,Has an increased chance for a critical hit and a chance to poison the target.
+357,pollen-puff,Bug,90,Special,"Damages opponents, but heals allies for 50% of their max HP."
+358,poltergeist,Ghost,110,Physical,Fails if the target has no held item.
+359,pounce,Bug,50,Physical,The user attacks by pouncing on the target. This also lowers the target’s Speed stat.
+360,pound,Normal,40,Physical,Inflicts regular damage with no additional effect.
+361,powder-snow,Ice,40,Special,Has a chance to freeze the target.
+362,power-gem,Rock,80,Special,Inflicts regular damage with no additional effect.
+363,power-split,Psychic,0,Status,Averages Attack and Special Attack with the target.
+364,power-swap,Psychic,0,Status,User swaps Attack and Special Attack changes with the target.
+365,power-trick,Psychic,0,Status,User swaps Attack and Defense.
+366,power-trip,Dark,20,Physical,"Power is higher the more the user’s stats have been raised, to a maximum of 31×."
+367,power-up-punch,Fighting,40,Physical,Raises the user’s Attack by one stage after inflicting damage.
+368,power-whip,Grass,120,Physical,Inflicts regular damage with no additional effect.
+369,present,Normal,0,Physical,Randomly inflicts damage with power from 40 to 120 or heals the target for 1/4 its max HP.
+370,protect,Normal,0,Status,Prevents any moves from hitting the user this turn.
+371,psybeam,Psychic,65,Special,Has a chance to confuse the target.
+372,psych-up,Normal,0,Status,Discards the user’s stat changes and copies the target’s.
+373,psychic,Psychic,90,Special,Has a chance to lower the target’s Special Defense by one stage.
+374,psychic-fangs,Psychic,85,Physical,Destroys Reflect and Light Screen.
+375,psychic-noise,Psychic,75,Special,"The user attacks the target with unpleasant sound waves. For two turns, the target is prevented from recovering HP through moves, Abilities, or held items."
+376,psychic-terrain,Psychic,0,Status,Protects Pokémon on the ground from priority moves and increases the power of their  Psychic moves by 50%.
+377,psycho-cut,Psychic,70,Physical,Has an increased chance for a critical hit.
+378,psycho-shift,Psychic,0,Status,Transfers the user’s major status effect to the target.
+379,psyshock,Psychic,80,Special,"Inflicts damage based on the target’s Defense, not Special Defense."
+380,psystrike,Psychic,100,Special,"Inflicts damage based on the target’s Defense, not Special Defense."
+381,psywave,Psychic,0,Special,Inflicts damage between 50% and 150% of the user’s level.
+382,punishment,Dark,0,Physical,"Power increases against targets with more raised stats, up to a maximum of 200."
+383,pursuit,Dark,40,Physical,"Has double power against, and can hit, Pokémon attempting to switch out."
+384,quash,Dark,0,Status,Makes the target act last this turn.
+385,quick-attack,Normal,40,Physical,Inflicts regular damage with no additional effect.
+386,quick-guard,Fighting,0,Status,Prevents any priority moves from hitting friendly Pokémon this turn.
+387,quiver-dance,Bug,0,Status,"Raises the user’s Special Attack, Special Defense, and Speed by one stage each."
+388,rage,Normal,20,Physical,"If the user is hit after using this move, its Attack rises by one stage."
+389,rage-fist,Ghost,50,Physical,"The user converts its rage into energy to attack. The more times the user has been hit by attacks, the greater the move’s power."
+390,rage-powder,Bug,0,Status,Redirects the target’s single-target effects to the user for this turn.
+391,raging-bull,Normal,90,Physical,"The user performs a tackle like a raging bull. This move’s type depends on the user’s form. It can also break barriers, such as Light Screen and Reflect."
+392,raging-fury,Fire,120,Physical,"The user rampages and spews vicious flames to inflict damage on the target, then becomes fixated on using this move."
+393,rain-dance,Water,0,Status,Changes the weather to rain for five turns.
+394,rapid-spin,Normal,50,Physical,"Frees the user from binding moves, removes Leech Seed, and blows away Spikes."
+395,razor-leaf,Grass,55,Physical,Has an increased chance for a critical hit.
+396,razor-shell,Water,75,Physical,Has a chance to lower the target’s Defense by one stage.
+397,razor-wind,Normal,80,Special,Requires a turn to charge before attacking.
+398,recover,Normal,0,Status,Heals the user by half its max HP.
+399,recycle,Normal,0,Status,User recovers the item it last used up.
+400,reflect,Psychic,0,Status,Reduces damage from physical attacks by half.
+401,reflect-type,Normal,0,Status,User becomes the target’s type.
+402,refresh,Normal,0,Status,"Cleanses the user of a burn, paralysis, or poison."
+403,rest,Psychic,0,Status,"User sleeps for two turns, completely healing itself."
+404,retaliate,Normal,70,Physical,Has double power if a friendly Pokémon fainted last turn.
+405,return,Normal,0,Physical,"Power increases with happiness, up to a maximum of 102."
+406,revenge,Fighting,60,Physical,Inflicts double damage if the user takes damage before attacking this turn.
+407,reversal,Fighting,0,Physical,"Inflicts more damage when the user has less HP remaining, with a maximum of 200 power."
+408,rising-voltage,Electric,70,Special,"If Electric Terrain is active and the user is grounded, this move has has its power doubled."
+409,roar,Normal,0,Status,Immediately ends wild battles.  Forces trainers to switch Pokémon.
+410,rock-blast,Rock,25,Physical,Hits 2-5 times in one turn.
+411,rock-climb,Normal,90,Physical,Has a chance to confuse the target.
+412,rock-polish,Rock,0,Status,Raises the user’s Speed by two stages.
+413,rock-slide,Rock,75,Physical,Has a chance to make the target flinch.
+414,rock-smash,Fighting,40,Physical,Has a chance to lower the target’s Defense by one stage.
+415,rock-throw,Rock,50,Physical,Inflicts regular damage with no additional effect.
+416,rock-tomb,Rock,60,Physical,Has a chance to lower the target’s Speed by one stage.
+417,role-play,Psychic,0,Status,Copies the target’s ability.
+418,rolling-kick,Fighting,60,Physical,Has a chance to make the target flinch.
+419,rollout,Rock,30,Physical,"Power doubles every turn this move is used in succession after the first, resetting after five turns."
+420,roost,Flying,0,Status,Heals the user by half its max HP.
+421,rototiller,Ground,0,Status,Raises the Attack and Special Attack of all Grass Pokémon in battle.
+422,round,Normal,60,Special,Has double power if it’s used more than once per turn.
+423,safeguard,Normal,0,Status,Protects the user’s field from major status ailments and confusion for five turns.
+424,sand-attack,Ground,0,Status,Lowers the target’s accuracy by one stage.
+425,sand-tomb,Ground,35,Physical,Prevents the target from fleeing and inflicts damage for 2-5 turns.
+426,sandstorm,Rock,0,Status,Changes the weather to a sandstorm for five turns.
+427,scald,Water,80,Special,Has a chance to burn the target.
+428,scale-shot,Dragon,25,Physical,Boosts the user’s Speed and lowers their Defense by one stage after inflicting damage two to five times in a row.
+429,scary-face,Normal,0,Status,Lowers the target’s Speed by two stages.
+430,scorching-sands,Ground,70,Special,Has a chance to burn the target.
+431,scratch,Normal,40,Physical,Inflicts regular damage with no additional effect.
+432,screech,Normal,0,Status,Lowers the target’s Defense by two stages.
+433,secret-power,Normal,70,Physical,Has a chance to inflict a status effect which depends upon the terrain.
+434,seed-bomb,Grass,80,Physical,Inflicts regular damage with no additional effect.
+435,seismic-toss,Fighting,0,Physical,Inflicts damage equal to the user’s level.
+436,self-destruct,Normal,200,Physical,User faints.
+437,shadow-ball,Ghost,80,Special,Has a chance to lower the target’s Special Defense by one stage.
+438,shadow-claw,Ghost,70,Physical,Has an increased chance for a critical hit.
+439,shadow-punch,Ghost,60,Physical,Never misses.
+440,shadow-sneak,Ghost,40,Physical,Inflicts regular damage with no additional effect.
+441,sharpen,Normal,0,Status,Raises the user’s Attack by one stage.
+442,sheer-cold,Ice,0,Special,Causes a one-hit KO.
+443,shell-smash,Normal,0,Status,"Raises user’s Attack, Special Attack, and Speed by two stages.  Lower user’s Defense and Special Defense by one stage."
+444,shock-wave,Electric,60,Special,Never misses.
+445,signal-beam,Bug,75,Special,Has a chance to confuse the target.
+446,silver-wind,Bug,60,Special,Has a chance to raise all of the user’s stats by one stage.
+447,simple-beam,Normal,0,Status,Changes the target’s ability to Simple.
+448,sing,Normal,0,Status,Puts the target to sleep.
+449,skill-swap,Psychic,0,Status,User and target swap abilities.
+450,skitter-smack,Bug,70,Physical,Lowers the target’s Special Attack by one stage.
+451,skull-bash,Normal,130,Physical,Raises the user’s Defense by one stage.  User charges for one turn before attacking.
+452,sky-attack,Flying,140,Physical,User charges for one turn before attacking.  Has a chance to make the target flinch.
+453,sky-drop,Flying,60,Physical,"Carries the target high into the air, dodging all attacks against either, and drops it next turn."
+454,sky-uppercut,Fighting,85,Physical,Inflicts regular damage and can hit Bounce and Fly users.
+455,slack-off,Normal,0,Status,Heals the user by half its max HP.
+456,slam,Normal,80,Physical,Inflicts regular damage with no additional effect.
+457,slash,Normal,70,Physical,Has an increased chance for a critical hit.
+458,sleep-powder,Grass,0,Status,Puts the target to sleep.
+459,sleep-talk,Normal,0,Status,Randomly uses one of the user’s other three moves.  Only works if the user is sleeping.
+460,sludge,Poison,65,Special,Has a chance to poison the target.
+461,sludge-bomb,Poison,90,Special,Has a chance to poison the target.
+462,sludge-wave,Poison,95,Special,Has a chance to poison the target.
+463,smack-down,Rock,50,Physical,Removes any immunity to Ground damage.
+464,smart-strike,Steel,70,Physical,Never misses.
+465,smelling-salts,Normal,70,Physical,"If the target is paralyzed, inflicts double damage and cures the paralysis."
+466,smog,Poison,30,Special,Has a chance to poison the target.
+467,smokescreen,Normal,0,Status,Lowers the target’s accuracy by one stage.
+468,snarl,Dark,55,Special,Has a chance to lower the target’s Special Attack by one stage.
+469,snatch,Dark,0,Status,"Steals the target’s move, if it’s self-targeted."
+470,snore,Normal,50,Special,Has a chance to make the target flinch.  Only works if the user is sleeping.
+471,snowscape,Ice,0,Status,The user summons a snowstorm lasting five turns. This boosts the Defense stats of Ice types.
+472,soak,Water,0,Status,Changes the target’s type to Water.
+473,soft-boiled,Normal,0,Status,Heals the user by half its max HP.
+474,solar-beam,Grass,120,Special,Requires a turn to charge before attacking.
+475,solar-blade,Grass,125,Physical,Requires a turn to charge before attacking.
+476,sonic-boom,Normal,0,Special,Inflicts 20 points of damage.
+477,spark,Electric,65,Physical,Has a chance to paralyze the target.
+478,sparkling-aria,Water,90,Special,Cures the target of burns.
+479,speed-swap,Psychic,0,Status,Exchanges the user’s Speed with the target’s.
+480,spike-cannon,Normal,20,Physical,Hits 2-5 times in one turn.
+481,spikes,Ground,0,Status,"Scatters Spikes, hurting opposing Pokémon that switch in."
+482,spit-up,Normal,0,Special,Power is 100 times the amount of energy Stockpiled.
+483,spite,Ghost,0,Status,Lowers the PP of the target’s last used move by 4.
+484,splash,Normal,0,Status,Does nothing.
+485,spore,Grass,0,Status,Puts the target to sleep.
+486,spotlight,Normal,0,Status,Forces the target’s opponents to aim at the target for the rest of the turn.
+487,stealth-rock,Rock,0,Status,Causes damage when opposing Pokémon switch in.
+488,steamroller,Bug,65,Physical,Has a chance to make the target flinch.
+489,steel-beam,Steel,140,Special,"Inflicts damage, and the user takes damage equal to half of its max HP, rounded up."
+490,steel-roller,Steel,130,Physical,"Ends the effect of Electric, Grassy, Misty, or Psychic Terrains. Fails if no Terrain is active. "
+491,steel-wing,Steel,70,Physical,Has a chance to raise the user’s Defense by one stage.
+492,stockpile,Normal,0,Status,Stores energy up to three times for use with Spit Up and Swallow.
+493,stomp,Normal,65,Physical,Has a chance to make the target flinch.
+494,stomping-tantrum,Ground,75,Physical,Has double power if the user’s last move failed.
+495,stone-edge,Rock,100,Physical,Has an increased chance for a critical hit.
+496,stored-power,Psychic,20,Special,"Power is higher the more the user’s stats have been raised, to a maximum of 31×."
+497,storm-throw,Fighting,60,Physical,Always scores a critical hit.
+498,strength,Normal,80,Physical,Inflicts regular damage with no additional effect.
+499,strength-sap,Grass,0,Status,Heals the user by the target’s current Attack stat and lowers the target’s Attack by one stage.
+500,string-shot,Bug,0,Status,Lowers the target’s Speed by two stages.
+501,struggle-bug,Bug,50,Special,Has a chance to lower the target’s Special Attack by one stage.
+502,stun-spore,Grass,0,Status,Paralyzes the target.
+503,submission,Fighting,80,Physical,User receives 1/4 the damage it inflicts in recoil.
+504,substitute,Normal,0,Status,"Transfers 1/4 of the user’s max HP into a doll, protecting the user from further damage or status changes until it breaks."
+505,sucker-punch,Dark,70,Physical,Only works if the target is about to use a damaging move.
+506,sunny-day,Fire,0,Status,Changes the weather to sunny for five turns.
+507,super-fang,Normal,0,Physical,Inflicts damage equal to half the target’s HP.
+508,supercell-slam,Electric,100,Physical,"The user electrifies its body and drops onto the target to inflict damage. If this move misses, the user takes damage instead."
+509,superpower,Fighting,120,Physical,Lowers the user’s Attack and Defense by one stage after inflicting damage.
+510,supersonic,Normal,0,Status,Confuses the target.
+511,surf,Water,90,Special,Inflicts regular damage and can hit Dive users.
+512,swagger,Normal,0,Status,Raises the target’s Attack by two stages and confuses the target.
+513,swallow,Normal,0,Status,"Recovers 1/4 HP after one Stockpile, 1/2 HP after two Stockpiles, or full HP after three Stockpiles."
+514,sweet-kiss,Fairy,0,Status,Confuses the target.
+515,sweet-scent,Normal,0,Status,Lowers the target’s evasion by one stage.
+516,swift,Normal,60,Special,Never misses.
+517,switcheroo,Dark,0,Status,User and target swap items.
+518,swords-dance,Normal,0,Status,Raises the user’s Attack by two stages.
+519,synchronoise,Psychic,120,Special,Hits any Pokémon that shares a type with the user.
+520,synthesis,Grass,0,Status,Heals the user by half its max HP.  Affected by weather.
+521,tackle,Normal,40,Physical,Inflicts regular damage with no additional effect.
+522,tail-slap,Normal,25,Physical,Hits 2-5 times in one turn.
+523,tail-whip,Normal,0,Status,Lowers the target’s Defense by one stage.
+524,tailwind,Flying,0,Status,"For three turns, friendly Pokémon have doubled Speed."
+525,take-down,Normal,90,Physical,User receives 1/4 the damage it inflicts in recoil.
+526,taunt,Dark,0,Status,"For the next few turns, the target can only use damaging moves."
+527,teeter-dance,Normal,0,Status,Confuses the target.
+528,telekinesis,Psychic,0,Status,Moves have 100% accuracy against the target for three turns.
+529,teleport,Psychic,0,Status,Immediately ends wild battles.  No effect otherwise.
+530,temper-flare,Fire,75,Physical,"Spurred by desperation, the user attacks the target. This move’s power is doubled if the user’s previous move failed."
+531,tera-blast,Normal,80,Special,Inflicts damage with the user’s Attack or Sp. Atk stat— whichever is higher. Super effective against Terastallized targets. This lowers the user’s Attack and Sp. Atk stats.
+532,terrain-pulse,Normal,50,Special,"If any terrain is active and the user is grounded, this moves power is doubled and changes type to match that terrains type."
+533,thief,Dark,60,Physical,Takes the target’s item.
+534,thrash,Normal,120,Physical,"Hits every turn for 2-3 turns, then confuses the user."
+535,throat-chop,Dark,80,Physical,Prevents the target from using sound-based moves for two turns.
+536,thunder,Electric,110,Special,Has a chance to paralyze the target.
+537,thunder-fang,Electric,65,Physical,Has a chance to paralyze the target and a chance to make the target flinch.
+538,thunder-punch,Electric,75,Physical,Has a chance to paralyze the target.
+539,thunder-shock,Electric,40,Special,Has a chance to paralyze the target.
+540,thunder-wave,Electric,0,Status,Paralyzes the target.
+541,thunderbolt,Electric,90,Special,Has a chance to paralyze the target.
+542,tickle,Normal,0,Status,Lowers the target’s Attack and Defense by one stage.
+543,torment,Dark,0,Status,Prevents the target from using the same move twice in a row.
+544,toxic,Poison,0,Status,"Badly poisons the target, inflicting more damage every turn."
+545,toxic-spikes,Poison,0,Status,"Scatters poisoned spikes, poisoning opposing Pokémon that switch in."
+546,trailblaze,Grass,50,Physical,The user attacks suddenly as if leaping out from tall grass. The user’s nimble footwork boosts its Speed stat.
+547,transform,Normal,0,Status,User becomes a copy of the target until it leaves battle.
+548,tri-attack,Normal,80,Special,"Has a chance to burn, freeze, or paralyze the target."
+549,trick,Psychic,0,Status,User and target swap items.
+550,trick-room,Psychic,0,Status,"For five turns, slower Pokémon will act before faster Pokémon."
+551,triple-axel,Ice,20,Physical,"Hits three times, increasing power by 100% with each successful hit."
+552,trump-card,Normal,0,Special,"Power increases when this move has less PP, up to a maximum of 200."
+553,twineedle,Bug,25,Physical,Hits twice in the same turn.  Has a chance to poison the target.
+554,twister,Dragon,40,Special,Has a chance to make the target flinch.
+555,u-turn,Bug,70,Physical,User must switch out after attacking.
+556,upper-hand,Fighting,65,Physical,"The user reacts to the target’s movement and strikes with the heel of its palm, making the target flinch. This move fails if the target is not readying a priority move."
+557,uproar,Normal,90,Special,Forced to use this move for several turns.  Pokémon cannot fall asleep in that time.
+558,vacuum-wave,Fighting,40,Special,Inflicts regular damage with no additional effect.
+559,venom-drench,Poison,0,Status,"Lowers the target’s Attack, Special Attack, and Speed by one stage if it is poisoned."
+560,venoshock,Poison,65,Special,Inflicts double damage if the target is Poisoned.
+561,vice-grip,Normal,55,Physical,Inflicts regular damage with no additional effect.
+562,vine-whip,Grass,45,Physical,Inflicts regular damage with no additional effect.
+563,vital-throw,Fighting,70,Physical,Never misses.
+564,volt-switch,Electric,70,Special,User must switch out after attacking.
+565,volt-tackle,Electric,120,Physical,User takes 1/3 the damage inflicted in recoil.  Has a chance to paralyze the target.
+566,wake-up-slap,Fighting,70,Physical,"If the target is asleep, has double power and wakes it up."
+567,water-gun,Water,40,Special,Inflicts regular damage with no additional effect.
+568,water-pledge,Water,80,Special,"With Grass Pledge, halves opposing Pokémon’s Speed for four turns."
+569,water-pulse,Water,60,Special,Has a chance to confuse the target.
+570,water-sport,Water,0,Status,Halves all Fire-type damage.
+571,water-spout,Water,150,Special,"Inflicts more damage when the user has more HP remaining, with a maximum of 150 power."
+572,waterfall,Water,80,Physical,Has a chance to make the target flinch.
+573,wave-crash,Water,120,Physical,The user shrouds itself in water and slams into the target with its whole body to inflict damage. This also damages the user and raises the user’s action speed.
+574,weather-ball,Normal,50,Special,"If there be weather, this move has doubled power and the weather’s type."
+575,whirlpool,Water,35,Special,Prevents the target from leaving battle and inflicts 1/16 its max HP in damage for 2-5 turns.
+576,whirlwind,Normal,0,Status,Immediately ends wild battles.  Forces trainers to switch Pokémon.
+577,wide-guard,Rock,0,Status,Prevents any multi-target moves from hitting friendly Pokémon this turn.
+578,wild-charge,Electric,90,Physical,User receives 1/4 the damage it inflicts in recoil.
+579,will-o-wisp,Fire,0,Status,Burns the target.
+580,wing-attack,Flying,60,Physical,Inflicts regular damage with no additional effect.
+581,wish,Normal,0,Status,User will recover half its max HP at the end of the next turn.
+582,withdraw,Water,0,Status,Raises the user’s Defense by one stage.
+583,wonder-room,Psychic,0,Status,All Pokémon’s Defense and Special Defense are swapped for 5 turns.
+584,wood-hammer,Grass,120,Physical,User receives 1/3 the damage inflicted in recoil.
+585,work-up,Normal,0,Status,Raises the user’s Attack and Special Attack by one stage each.
+586,worry-seed,Grass,0,Status,Changes the target’s ability to Insomnia.
+587,wrap,Normal,15,Physical,Prevents the target from fleeing and inflicts damage for 2-5 turns.
+588,wring-out,Normal,0,Special,"Power increases against targets with more HP remaining, up to a maximum of 121 power."
+589,x-scissor,Bug,80,Physical,Inflicts regular damage with no additional effect.
+590,yawn,Normal,0,Status,Target sleeps at the end of the next turn.
+591,zap-cannon,Electric,120,Special,Has a chance to paralyze the target.
+592,zen-headbutt,Psychic,80,Physical,Has a chance to make the target flinch.

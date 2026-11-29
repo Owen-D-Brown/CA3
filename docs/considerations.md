@@ -4,6 +4,7 @@
 - Revolut gives you a popup if you open the app 
 - while in a call, saying theyre not calling you
 - multiple people signed into same account?
+  - taken care of with session.clear on logins
 - current rate limiting still allows spam calls to endpoint - not wrapped
 - playwright on fedora is a pain - have to 
 - download browser bins manually
@@ -14,4 +15,8 @@
 - use cases and diagrams made with (link github repo)
 - clearing a client-side cookie alone may not invalidate a previously copied session cookie.
 - may change rate limiter parameter injecting to a config file path
+- maybe move the login logging line to the services / helper method
+- will need to config https before sub? maybe just provide two generic certs for us? optional flag?
+- csrf tests dont belong in login logout tests py file
+- add sprite column to pokemon table in erd
 - 

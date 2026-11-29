@@ -19,6 +19,7 @@ env/
 htmlcov/
 logs/
 *.db
+standard.md
 dist/
 build/
 *.egg-info/

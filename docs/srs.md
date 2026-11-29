@@ -24,6 +24,7 @@ Non-Functional Requirements define how well a software should perform they cover
 - **REQ-01** A user shall be able to create an account.
 - **REQ-02** A registered user shall be able to authenticate a session.
 - **REQ-03** An authenticated user shall be able to terminate their session.
+- 
 
 ## Low-Level Definitions
 
@@ -32,20 +33,24 @@ Non-Functional Requirements define how well a software should perform they cover
 - **REQ-00.1** The system shall validate incoming POST request payloads against the schema defined for the corresponding endpoint.
 - **REQ-00.2** The system shall reject requests containing payloads that do not conform to the corresponding schema.
 - **REQ-00.3** The system shall return an appropriate client error response when request payload validation fails.
+- **REQ-00.4** The system shall accept state-changing requests that include a valid CSRF token.
+- **REQ-00.5** The system shall reject state-changing requests that do not include a valid CSRF token.
 
 ### REQ-01 – Account Registration
 
 - **REQ-01.1** The system shall create an account when all submitted registration details are valid.
-- **REQ-01.2** The system shall reject registration using an email address already associated with an account.
-- **REQ-01.3** The system shall reject registration using a username already associated with an account.
-- **REQ-01.4** The system shall prevent further registration attempts from a source IP address after five registration attempts within a rolling 300-second window.
-- **REQ-01.5** The system shall automatically authenticate newly registered users and redirect them to their profile page following successful account creation.
+- **REQ-01.2** The system shall store account passwords as a memory-hard one-way hash (Argon2id) and shall never store or log the plaintext password.
+- **REQ-01.3** The system shall reject registration using an email address already associated with an account.
+- **REQ-01.4** The system shall reject registration using a username already associated with an account.
+- **REQ-01.5** The system shall prevent further registration attempts from a source IP address after five registration attempts within a rolling 300-second window.
+- **REQ-01.6** The system shall automatically authenticate newly registered users and redirect them to their profile page following successful account creation.
 
 ### REQ-02 – User Authentication
 
 - **REQ-02.1** The system shall authenticate a user when the submitted username and password match the credentials of an existing account.
 - **REQ-02.2** The system shall reject authentication attempts when the submitted username and password do not match an existing account.
 - **REQ-02.3** The system shall redirect users to their profile page following successful authentication.
+- **REQ-02.4** The system shall prevent further login attempts from a source IP address after five attempts within a rolling 60-second window.
 
 ### REQ-03 – User Logout
 

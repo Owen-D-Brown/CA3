@@ -4,9 +4,9 @@ import pytest
 from sqlalchemy import create_engine, delete, func, select
 from sqlalchemy.orm import sessionmaker
 
-from app import create_app
-from password_validator import hash_password, verify_password
-from repositories.users_repository import User
+from src.pokemon_team_maker.app import create_app
+from src.pokemon_team_maker.password_validator import hash_password, verify_password
+from src.pokemon_team_maker.models.user_model import User
 
 TEST_DB_URL = "sqlite:///database_testing.db"
 
@@ -22,6 +22,7 @@ def _rate_payload(n: int) -> dict[str, str]:
 @pytest.fixture
 def client():
     app = create_app(TEST_DB_URL)
+    app.config["WTF_CSRF_ENABLED"] = False
     with app.test_client() as test_client:
         yield test_client
 
@@ -29,6 +30,7 @@ def client():
 @pytest.fixture
 def short_window_client():
     app = create_app(TEST_DB_URL, signup_window_seconds=2.0)
+    app.config["WTF_CSRF_ENABLED"] = False
     with app.test_client() as test_client:
         yield test_client
 
@@ -99,6 +101,36 @@ def test_CT_REG_01_1_01(client, db):
     # The client has an authenticated session.
     with client.session_transaction() as session:
         assert session.get("user_id") == user.id
+
+
+# Usernames are normalised to lowercase before storage.
+def test_username_is_normalised_to_lowercase(client, db):
+    response = client.post("/signup", data={
+        "username": "MixedCaseUser",
+        "email": "mixedcase@example.com",
+        "password": "SecurePassword123",
+    })
+
+    assert response.status_code == 302
+    assert db.scalar(select(User).where(User.username == "mixedcaseuser")) is not None
+
+
+# Passwords must be at least 15 characters.
+def test_password_minimum_length_is_15(client, db):
+    short_response = client.post("/signup", data={
+        "username": "shortpassword",
+        "email": "shortpassword@example.com",
+        "password": "12345678901234",
+    })
+    assert short_response.status_code == 400
+    assert db.scalar(select(User).where(User.username == "shortpassword")) is None
+
+    valid_response = client.post("/signup", data={
+        "username": "validpassword",
+        "email": "validpassword@example.com",
+        "password": "123456789012345",
+    })
+    assert valid_response.status_code == 302
 
 
 # System rejects registration using an existing email address and returns the signup form with a neutral error message.

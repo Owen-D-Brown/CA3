@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS "pokemon" (
         "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
         "name" TEXT NOT NULL UNIQUE,
         "pokedex_number" INTEGER NOT NULL UNIQUE CHECK("pokedex_number" BETWEEN 1 AND 151),
+        "sprite_path" TEXT DEFAULT NULL,
         "type_1" TEXT NOT NULL CHECK("type_1" IN (
                                          'Normal', 'Fire', 'Water', 'Electric', 'Grass', 'Ice',
                                          'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug',

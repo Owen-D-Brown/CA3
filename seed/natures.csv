@@ -1,0 +1,26 @@
+id,name,stat_up,stat_down
+1,Hardy,None,None
+2,Lonely,Attack,Defense
+3,Brave,Attack,Speed
+4,Adamant,Attack,Special Attack
+5,Naughty,Attack,Special Defense
+6,Bold,Defense,Attack
+7,Docile,None,None
+8,Relaxed,Defense,Speed
+9,Impish,Defense,Special Attack
+10,Lax,Defense,Special Defense
+11,Timid,Speed,Attack
+12,Hasty,Speed,Defense
+13,Serious,None,None
+14,Jolly,Speed,Special Attack
+15,Naive,Speed,Special Defense
+16,Modest,Special Attack,Attack
+17,Mild,Special Attack,Defense
+18,Quiet,Special Attack,Speed
+19,Bashful,None,None
+20,Rash,Special Attack,Special Defense
+21,Calm,Special Defense,Attack
+22,Gentle,Special Defense,Defense
+23,Sassy,Special Defense,Speed
+24,Careful,Special Defense,Special Attack
+25,Quirky,None,None

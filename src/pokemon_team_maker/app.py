@@ -1,0 +1,139 @@
+from datetime import UTC, datetime
+
+from flask import Flask, Blueprint, current_app, session, request, render_template, redirect, url_for
+from flask_wtf.csrf import CSRFProtect
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+from .decorators import request_filter, rate_limiter, LoginPayloadFilter, SignupPayloadFilter
+from .session_auth import login_user, logout_user, login_required
+from .app_logging import AppLogger
+from .rate_limiter import RateLimiter
+from .repositories.login_attempts_repository import LoginRepository
+from .repositories.users_repository import UsersRepository
+from .services.auth_service import AuthService, AuthStatus, RegisterStatus
+
+bp = Blueprint("main", __name__)
+logger = AppLogger("pokemon_team_maker")
+csrf = CSRFProtect()
+
+
+def create_app(database_url: str = "sqlite:///database.db", signup_attempts: int = 5, signup_window_seconds: float = 300.0, login_attempts: int = 5, login_window_seconds: float = 60.0) -> Flask:
+    app = Flask(__name__)
+    app.secret_key = "replace-in-prod"
+
+    engine = create_engine(database_url)
+    app.extensions["session_factory"] = sessionmaker(bind=engine, expire_on_commit=False)
+    app.extensions["rate_limiters"] = {
+        "signup": RateLimiter(signup_attempts, signup_window_seconds),
+        "login": RateLimiter(login_attempts, login_window_seconds)
+    }
+    app.extensions["daos"] = {
+        "user_dao": UsersRepository(),
+        "login_dao": LoginRepository()
+    }
+    app.extensions["auth_service"] = AuthService(
+        app.extensions["daos"]["user_dao"],
+        app.extensions["daos"]["login_dao"]
+    )
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    #app.config["SESSION_COOKIE_SECURE"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    csrf.init_app(app)
+    app.register_blueprint(bp)
+    return app
+
+
+@bp.get("/")
+def landing_page():
+    return render_template("landing.html")
+
+@bp.get("/profile")
+@login_required
+def get_user_profile(current_user):
+    return render_template("user_profile.html", user=current_user)
+
+@bp.get("/login")
+def get_login():
+    return render_template("login.html")
+
+@bp.get("/signup")
+def get_signup():
+    return render_template("signup.html")
+
+@bp.post("/signout")
+def post_logout():
+    logger.info("logout user_id=%s source_ip=%s", session.get("user_id"), request.remote_addr)
+    logout_user()
+    return redirect(url_for(".landing_page"))
+
+# Endpoint for submitting signup requests.
+@bp.post("/signup")
+@request_filter(SignupPayloadFilter, "form", error_template="signup.html", error_message="Invalid username, email or password format.")
+@rate_limiter("signup", "signup.html", "You are rate limited please try again later.")
+def post_signup(payload: SignupPayloadFilter):
+
+    client_ip = request.remote_addr or "unknown ip"
+    SessionLocal = current_app.extensions["session_factory"]
+    auth_service = current_app.extensions["auth_service"]
+
+    with SessionLocal() as db_session:
+        result = auth_service.register_user(
+            db_session,
+            payload.username,
+            str(payload.email),
+            payload.password,
+        )
+
+    match result.status:
+        case RegisterStatus.CREATED:
+            login_user(result.user.id)
+            logger.info("signup_success user_id=%s source_ip=%s", result.user.id, client_ip)
+            return redirect(url_for(".get_user_profile"))
+
+        case RegisterStatus.DUPLICATE:
+            return render_template(
+                "signup.html",
+                error="Registration could not be completed with those details. "
+                      "If you already have an account, please log in.",
+            )
+
+        case RegisterStatus.DB_ERROR:
+            return render_template("signup.html", error="An issue has occurred. Please try again."), 500
+
+
+
+@bp.post("/login")
+@request_filter(
+    LoginPayloadFilter,
+    "form",
+    error_template="login.html",
+    error_message="Invalid username or password format.",
+)
+@rate_limiter("login", "login.html", "Too many login attempts.")
+def post_login(payload: LoginPayloadFilter):
+    client_ip = request.remote_addr or "unknown ip"
+    SessionLocal = current_app.extensions["session_factory"]
+    auth_service = current_app.extensions["auth_service"]
+
+    with SessionLocal() as db_session:
+        result = auth_service.authenticate(
+            db_session,
+            payload.username,
+            payload.password,
+            ip_address=client_ip,
+            timestamp=datetime.now(UTC).isoformat(),
+        )
+
+    match result.status:
+        case AuthStatus.SUCCESS:
+            login_user(result.user.id)
+            logger.info("login_success user_id=%s source_ip=%s", result.user.id, client_ip)
+            return redirect(url_for(".get_user_profile"))
+
+        case AuthStatus.INVALID_CREDENTIALS:
+            logger.warning("login_failure username=%s source_ip=%s", payload.username, client_ip)
+            return render_template("login.html", error="Invalid username or password"), 401
+
+if __name__ == "__main__":
+    create_app().run(debug=True)

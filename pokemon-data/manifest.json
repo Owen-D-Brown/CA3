@@ -1,0 +1,13 @@
+{
+  "dataset_version": 1,
+  "source": "https://pokeapi.co/api/v2",
+  "pokemon_count": 151,
+  "generated_at": "2026-10-03T20:20:04.864045+00:00",
+  "database": "pokemon.sqlite3",
+  "files": [
+    "pokemon.tsv",
+    "stats.tsv",
+    "abilities.tsv",
+    "moves.tsv"
+  ]
+}

@@ -1,0 +1,115 @@
+id,name,description
+1,adaptability,Increases the same-type attack bonus from 1.5× to 2×.
+2,aftermath,Damages the attacker for 1/4 its max HP when knocked out by a contact move.
+3,analytic,Strengthens moves to 1.3× their power when moving last.
+4,anger-point,Raises Attack to the maximum of six stages upon receiving a critical hit.
+5,anticipation,"Notifies all trainers upon entering battle if an opponent has a super-effective move, Self-Destruct, Explosion, or a one-hit KO move."
+6,arena-trap,Prevents opponents from fleeing or switching out.  Eluded by Flying-types and Pokémon in the air.
+7,battle-armor,Protects against critical hits.
+8,big-pecks,Protects against Defense drops.
+9,blaze,Strengthens Fire moves to inflict 1.5× damage at 1/3 max HP or less.
+10,chlorophyll,Doubles Speed during strong sunlight.
+11,clear-body,Prevents stats from being lowered by other Pokémon.
+12,cloud-nine,"Negates all effects of weather, but does not prevent the weather itself."
+13,competitive,Raises Special Attack by two stages upon having any stat lowered.
+14,compound-eyes,Increases moves' accuracy to 1.3×.
+15,cursed-body,Has a 30% chance of Disabling any move that hits the Pokémon.
+16,cute-charm,Has a 30% chance of infatuating attacking Pokémon on contact.
+17,damp,"Prevents Self-Destruct, Explosion, and Aftermath from working while the Pokémon is in battle."
+18,defiant,Raises Attack two stages upon having any stat lowered.
+19,download,Raises the attack stat corresponding to the opponents' weaker defense one stage upon entering battle.
+20,drought,Summons strong sunlight that lasts indefinitely upon entering battle.
+21,dry-skin,"Causes 1/8 max HP in damage each turn during strong sunlight, but heals for 1/8 max HP during rain.  Increases damage from Fire moves to 1.25×, but absorbs Water moves, healing for 1/4 max HP."
+22,early-bird,Makes sleep pass twice as quickly.
+23,effect-spore,"Has a 30% chance of inflcting either paralysis, poison, or sleep on attacking Pokémon on contact."
+24,filter,Decreases damage taken from super-effective moves by 1/4.
+25,flame-body,Has a 30% chance of burning attacking Pokémon on contact.
+26,flash-fire,"Protects against Fire moves.  Once one has been blocked, the Pokémon's own Fire moves inflict 1.5× damage until it leaves battle."
+27,forewarn,Reveals the opponents' strongest move upon entering battle.
+28,friend-guard,Decreases all direct damage taken by friendly Pokémon to 0.75×.
+29,frisk,Reveals an opponent's held item upon entering battle.
+30,gluttony,Makes the Pokémon eat any held Berry triggered by low HP below 1/2 its max HP.
+31,guts,Increases Attack to 1.5× with a major status ailment.
+32,harvest,Has a 50% chance of restoring a used Berry after each turn if the Pokémon has held no items in the meantime.
+33,healer,Has a 30% chance of curing each adjacent ally of any major status ailment after each turn.
+34,hustle,"Strengthens physical moves to inflict 1.5× damage, but decreases their accuracy to 0.8×."
+35,hydration,Cures any major status ailment after each turn during rain.
+36,hyper-cutter,Prevents Attack from being lowered by other Pokémon.
+37,ice-body,Heals for 1/16 max HP after each turn during hail.  Protects against hail damage.
+38,illuminate,Doubles the wild encounter rate.
+39,immunity,Prevents poison.
+40,imposter,Transforms upon entering battle.
+41,infiltrator,"Bypasses Light Screen, Reflect, and Safeguard."
+42,inner-focus,Prevents flinching.
+43,insomnia,Prevents sleep.
+44,intimidate,Lowers opponents' Attack one stage upon entering battle.
+45,iron-fist,Strengthens punch-based moves to 1.2× their power.
+46,justified,Raises Attack one stage upon taking damage from a Dark move.
+47,keen-eye,Prevents accuracy from being lowered.
+48,leaf-guard,Protects against major status ailments during strong sunlight.
+49,levitate,Evades Ground moves.
+50,lightning-rod,"Redirects single-target Electric moves to this Pokémon where possible.  Absorbs Electric moves, raising Special Attack one stage."
+51,limber,Prevents paralysis.
+52,liquid-ooze,Damages opponents using leeching moves for as much as they would heal.
+53,magic-guard,Protects against damage not directly caused by a move.
+54,magnet-pull,Prevents Steel opponents from fleeing or switching out.
+55,marvel-scale,Increases Defense to 1.5× with a major status ailment.
+56,mold-breaker,Bypasses targets' abilities if they could hinder or prevent a move.
+57,moxie,Raises Attack one stage upon KOing a Pokémon.
+58,multiscale,Halves damage taken from full HP.
+59,natural-cure,Cures any major status ailment upon switching out.
+60,neutralizing-gas,Neutralizes abilities of all Pokémon in battle.
+61,no-guard,Ensures all moves used by and against the Pokémon hit.
+62,oblivious,Prevents infatuation and protects against Captivate.
+63,overcoat,Protects against damage from weather.
+64,overgrow,Strengthens Grass moves to inflict 1.5× damage at 1/3 max HP or less.
+65,own-tempo,Prevents confusion.
+66,pickup,Picks up other Pokémon's used and Flung held items.  May also pick up an item after battle.
+67,poison-point,Has a 30% chance of poisoning attacking Pokémon on contact.
+68,poison-touch,Has a 30% chance of poisoning target Pokémon upon contact.
+69,pressure,Increases the PP cost of moves targetting the Pokémon by one.
+70,quick-feet,Increases Speed to 1.5× with a major status ailment.
+71,rain-dish,Heals for 1/16 max HP after each turn during rain.
+72,rattled,"Raises Speed one stage upon being hit by a Dark, Ghost, or Bug move."
+73,reckless,Strengthens recoil moves to 1.2× their power.
+74,regenerator,Heals for 1/3 max HP upon switching out.
+75,rivalry,"Increases damage inflicted to 1.25× against Pokémon of the same gender, but decreases damage to 0.75× against the opposite gender."
+76,rock-head,Protects against recoil damage.
+77,run-away,Ensures success fleeing from wild battles.
+78,sand-force,"Strengthens Rock, Ground, and Steel moves to 1.3× their power during a sandstorm.  Protects against sandstorm damage."
+79,sand-rush,Doubles Speed during a sandstorm.  Protects against sandstorm damage.
+80,sand-veil,Increases evasion to 1.25× during a sandstorm.  Protects against sandstorm damage.
+81,scrappy,Lets the Pokémon's Normal and Fighting moves hit Ghost Pokémon.
+82,serene-grace,Doubles the chance of moves' extra effects occurring.
+83,shed-skin,Has a 33% chance of curing any major status ailment after each turn.
+84,sheer-force,"Strengthens moves with extra effects to 1.3× their power, but prevents their extra effects."
+85,shell-armor,Protects against critical hits.
+86,shield-dust,Protects against incoming moves' extra effects.
+87,skill-link,Extends two-to-five-hit moves and Triple Kick to their full length every time.
+88,sniper,Strengthens critical hits to inflict 3× damage rather than 2×.
+89,snow-cloak,Increases evasion to 1.25× during hail.  Protects against hail damage.
+90,solar-power,Increases Special Attack to 1.5× but costs 1/8 max HP after each turn during strong sunlight.
+91,soundproof,Protects against sound-based moves.
+92,static,Has a 30% chance of paralyzing attacking Pokémon on contact.
+93,steadfast,Raises Speed one stage upon flinching.
+94,stench,Has a 10% chance of making target Pokémon flinch with each hit.
+95,sticky-hold,Prevents a held item from being removed by other Pokémon.
+96,sturdy,"Prevents being KOed from full HP, leaving 1 HP instead.  Protects against the one-hit KO moves regardless of HP."
+97,swarm,Strengthens Bug moves to inflict 1.5× damage at 1/3 max HP or less.
+98,swift-swim,Doubles Speed during rain.
+99,synchronize,"Copies burns, paralysis, and poison received onto the Pokémon that inflicted them."
+100,tangled-feet,Doubles evasion when confused.
+101,technician,Strengthens moves of 60 base power or less to 1.5× their power.
+102,thick-fat,Halves damage from Fire and Ice moves.
+103,tinted-lens,Doubles damage inflicted with not-very-effective moves.
+104,torrent,Strengthens Water moves to inflict 1.5× damage at 1/3 max HP or less.
+105,trace,Copies an opponent's ability upon entering battle.
+106,unaware,Ignores other Pokémon's stat modifiers for damage and accuracy calculation.
+107,unburden,Doubles Speed upon using or losing a held item.
+108,unnerve,Prevents opposing Pokémon from eating held Berries.
+109,vital-spirit,Prevents sleep.
+110,volt-absorb,"Absorbs Electric moves, healing for 1/4 max HP."
+111,water-absorb,"Absorbs Water moves, healing for 1/4 max HP."
+112,water-veil,Prevents burns.
+113,weak-armor,Raises Speed and lowers Defense by one stage each upon being hit by a physical move.
+114,wonder-skin,Lowers incoming non-damaging moves' base accuracy to exactly 50%.
