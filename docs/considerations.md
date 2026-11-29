@@ -5,4 +5,13 @@
 - while in a call, saying theyre not calling you
 - multiple people signed into same account?
 - current rate limiting still allows spam calls to endpoint - not wrapped
+- playwright on fedora is a pain - have to 
+- download browser bins manually
+- as of know, webkit not in playwright
+- cause system ICU is newer then the dep for it
+- erd made with drawdb io
+- sequence diagram and actibity diagrams made with draw io
+- use cases and diagrams made with (link github repo)
+- clearing a client-side cookie alone may not invalidate a previously copied session cookie.
+- may change rate limiter parameter injecting to a config file path
 - 

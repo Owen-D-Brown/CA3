@@ -1,7 +1,7 @@
 import re
 from typing import Any, Literal
 from pydantic import BaseModel, Field, ValidationError, create_model, ConfigDict, EmailStr
-from flask import session, redirect, url_for, request, abort
+from flask import session, redirect, url_for, request, abort, render_template
 from functools import wraps
 
 from app_logging import AppLogger
@@ -22,10 +22,20 @@ class SignupPayloadFilter(FilterModel):
     password: str = Field(min_length=8, max_length=128)
     email: EmailStr = Field(max_length=254)
 
-def request_filter(model: type[FilterModel], source_type: str = "json"):
+def request_filter(
+    model: type[FilterModel],
+    source_type: str = "json",
+    error_template: str | None = None,
+    error_message: str | None = None,
+):
     if source_type not in ("json", "form", "args"):
 
         raise ValueError(f"Unsupported source: {source_type}")
+
+    def reject():
+        if error_template is not None:
+            return render_template(error_template, error=error_message), 400
+        abort(400)
 
     def decorator(func):
         @wraps(func)
@@ -44,7 +54,7 @@ def request_filter(model: type[FilterModel], source_type: str = "json"):
                                        request.path,
                                        request.remote_addr
                                        )
-                abort(400)
+                return reject()
 
 
             try:
@@ -56,7 +66,7 @@ def request_filter(model: type[FilterModel], source_type: str = "json"):
                                        request.remote_addr,
                                        payload.get("username")
                                        )
-                abort(400)
+                return reject()
 
             return func(*args, **kwargs)
         return wrapper
