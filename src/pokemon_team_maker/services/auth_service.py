@@ -15,7 +15,7 @@ from ..repositories.users_repository import UsersRepository
 logger = AppLogger("pokemon_team_maker")
 
 
-# Enums for returning auth_service operation status back up to controller
+# Enums for returning auth_service operation status back up to controller.
 class RegisterStatus(Enum):
     CREATED = auto()
     DUPLICATE = auto()
@@ -28,12 +28,12 @@ class AuthStatus(Enum):
 @dataclass(frozen=True)
 class RegisterResult:
     status: RegisterStatus
-    user: User | None = None
+    user_id: int | None = None
 
 @dataclass(frozen=True)
 class AuthResult:
     status: AuthStatus
-    user: User | None = None
+    user_id: int | None = None
 
 DUMMY_PASSWORD_HASH = hash_password("dummy-password-for-timing-comparison")
 
@@ -51,15 +51,16 @@ class AuthService:
 
         user = User(username=username, email=email, password=hash_password(password), is_public=True, )
 
+        # Interesting example of insecure logging here, this can log the password hash on a failed transaction
         try:
             self.user_dao.create_user(db, user)
             db.commit()
-        except SQLAlchemyError as exc:
+        except SQLAlchemyError as error:
             db.rollback()
-            logger.error("registration_db_error username=%s error=%s", username, exc)
+            #logger.error("registration_db_error username=%s error=%s", username, error)
             return RegisterResult(RegisterStatus.DB_ERROR)
 
-        return RegisterResult(RegisterStatus.CREATED, user)
+        return RegisterResult(RegisterStatus.CREATED, user.id)
 
     # Authenticate a user attempting to log in against the database. LoginAttempt fields must be passed as keywords for clarity
     def authenticate(self, db: Session, username: str, password: str, *, ip_address: str, timestamp: str) -> AuthResult:
@@ -75,6 +76,6 @@ class AuthService:
         db.commit()
 
         if success:
-            return AuthResult(AuthStatus.SUCCESS, login_target)
+            return AuthResult(AuthStatus.SUCCESS, login_target.id)
         else:
             return AuthResult(AuthStatus.INVALID_CREDENTIALS)

@@ -19,4 +19,16 @@
 - will need to config https before sub? maybe just provide two generic certs for us? optional flag?
 - csrf tests dont belong in login logout tests py file
 - add sprite column to pokemon table in erd
+- untrusted values logged
+- when i have wireframes in feature specs, id like a section to define input fields and their front end rules
+- not testing prod values for rolling windows on rate limting
+- MAKE A SECURITY requirements test case, make it req-00,  
+- make sure username is insensitive, password is hashed, etc. throw rate limiting and schema
+- filters here too. Will need to back track features with these needed to add them
+- dervice the tests as 00.n-0N
+- Also add them to the LLDs for the feature (maybe make shared ones seperate)?
+- would have ot decide to keep common passwords in feature / signup scope or no
+- probs do, since its the only place its used
+- get and set for _windows on rate limiter
+- dto stat max and stat budget will need to match up with the payload schema rules
 - 

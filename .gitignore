@@ -20,6 +20,7 @@ htmlcov/
 logs/
 *.db
 standard.md
+policies.md
 dist/
 build/
 *.egg-info/

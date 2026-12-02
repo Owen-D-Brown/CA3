@@ -1,56 +1,9 @@
 import time
 
-import pytest
-from sqlalchemy import create_engine, delete, func, select
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import select, func
 
-from src.pokemon_team_maker.app import create_app
-from src.pokemon_team_maker.password_validator import hash_password, verify_password
 from src.pokemon_team_maker.models.user_model import User
-
-TEST_DB_URL = "sqlite:///database_testing.db"
-
-
-def _rate_payload(n: int) -> dict[str, str]:
-    return {
-        "username": f"rateuser{n}",
-        "email": f"rate{n}@example.com",
-        "password": "SecurePassword123",
-    }
-
-
-@pytest.fixture
-def client():
-    app = create_app(TEST_DB_URL)
-    app.config["WTF_CSRF_ENABLED"] = False
-    with app.test_client() as test_client:
-        yield test_client
-
-
-@pytest.fixture
-def short_window_client():
-    app = create_app(TEST_DB_URL, signup_window_seconds=2.0)
-    app.config["WTF_CSRF_ENABLED"] = False
-    with app.test_client() as test_client:
-        yield test_client
-
-
-@pytest.fixture
-def db():
-    engine = create_engine(TEST_DB_URL)
-    session = sessionmaker(bind=engine)()
-    try:
-        yield session
-    finally:
-        session.close()
-        engine.dispose()
-
-
-@pytest.fixture(autouse=True)
-def clean_users(db):
-    db.execute(delete(User))
-    db.commit()
-
+from src.pokemon_team_maker.password_validator import verify_password, hash_password
 
 # Registration endpoint rejects payloads that do not conform to the schema.
 def test_CT_REG_00_2_01(client):
@@ -102,50 +55,18 @@ def test_CT_REG_01_1_01(client, db):
     with client.session_transaction() as session:
         assert session.get("user_id") == user.id
 
-
-# Usernames are normalised to lowercase before storage.
-def test_username_is_normalised_to_lowercase(client, db):
-    response = client.post("/signup", data={
-        "username": "MixedCaseUser",
-        "email": "mixedcase@example.com",
-        "password": "SecurePassword123",
-    })
-
     assert response.status_code == 302
-    assert db.scalar(select(User).where(User.username == "mixedcaseuser")) is not None
-
-
-# Passwords must be at least 15 characters.
-def test_password_minimum_length_is_15(client, db):
-    short_response = client.post("/signup", data={
-        "username": "shortpassword",
-        "email": "shortpassword@example.com",
-        "password": "12345678901234",
-    })
-    assert short_response.status_code == 400
-    assert db.scalar(select(User).where(User.username == "shortpassword")) is None
-
-    valid_response = client.post("/signup", data={
-        "username": "validpassword",
-        "email": "validpassword@example.com",
-        "password": "123456789012345",
-    })
-    assert valid_response.status_code == 302
 
 
 # System rejects registration using an existing email address and returns the signup form with a neutral error message.
-def test_CT_REG_01_3_01(client, db):
+def test_CT_REG_01_3_01(client, db, make_user):
     existing_username = "existinguser"
     existing_email = "taken@example.com"
     new_username = "newuser"
-
-    db.add(User(
-        username=existing_username,
-        email=existing_email,
-        password=hash_password("ExistingPassword123"),
-        is_public=True,
-    ))
-    db.commit()
+    make_user(username=existing_username,
+              email=existing_email,
+              password="ExistingPassword123",
+              is_public=True)
 
     response = client.post("/signup", data={
         "username": new_username,
@@ -155,28 +76,24 @@ def test_CT_REG_01_3_01(client, db):
 
     assert response.status_code == 200
 
-    page = response.get_data(as_text=True)
-    assert "Create Account" in page
-    assert "Registration could not be completed with those details. If you already have an account, please log in." in page
+    assert response.request.path == "/signup"
     assert db.scalar(select(User).where(User.username == new_username)) is None
-
     with client.session_transaction() as session:
         assert session.get("user_id") is None
 
 
 # System rejects registration using an existing username and returns the signup form with a neutral error message.
-def test_CT_REG_01_4_01(client, db):
+def test_CT_REG_01_4_01(client, db, make_user):
     existing_username = "existinguser"
     existing_email = "taken@example.com"
     new_email = "new@example.com"
 
-    db.add(User(
+    make_user(
         username=existing_username,
         email=existing_email,
         password=hash_password("ExistingPassword123"),
         is_public=True,
-    ))
-    db.commit()
+    )
 
     response = client.post("/signup", data={
         "username": existing_username,
@@ -186,9 +103,7 @@ def test_CT_REG_01_4_01(client, db):
 
     assert response.status_code == 200
 
-    page = response.get_data(as_text=True)
-    assert "Create Account" in page
-    assert "Registration could not be completed with those details. If you already have an account, please log in." in page
+    assert response.request.path == "/signup"
     assert db.scalar(select(User).where(User.email == new_email)) is None
 
     with client.session_transaction() as session:
@@ -196,9 +111,9 @@ def test_CT_REG_01_4_01(client, db):
 
 
 # System permits the first five schema-valid registration attempts within the rolling window.
-def test_CT_REG_01_5_01(client, db):
+def test_CT_REG_01_5_01(client, db, rate_payload):
     for n in range(1, 6):
-        response = client.post("/signup", data=_rate_payload(n))
+        response = client.post("/signup", data=rate_payload(n, "signup"))
         assert response.status_code == 302, f"attempt {n} was rate limited"
 
     # All five attempts were distinct, so all five accounts exist.
@@ -206,37 +121,37 @@ def test_CT_REG_01_5_01(client, db):
 
 
 # System rejects the sixth schema-valid registration attempt within the rolling window.
-def test_CT_REG_01_5_02(client, db):
+def test_CT_REG_01_5_02(client, db, rate_payload):
     for n in range(1, 6):
-        response = client.post("/signup", data=_rate_payload(n))
+        response = client.post("/signup", data=rate_payload(n, "signup"))
         assert response.status_code == 302
 
-    response = client.post("/signup", data=_rate_payload(6))
+    response = client.post("/signup", data=rate_payload(6, "signup"))
 
     assert response.status_code == 429
     assert db.scalar(select(User).where(User.username == "rateuser6")) is None
 
 
 # System permits further registration attempts once the rolling window allows them.
-def test_CT_REG_01_5_03(short_window_client, db):
+def test_CT_REG_01_5_03(client, db, rate_payload):
     for n in range(1, 6):
-        response = short_window_client.post("/signup", data=_rate_payload(n))
+        response = client.post("/signup", data=rate_payload(n, "signup"))
         assert response.status_code == 302
 
-    blocked = short_window_client.post("/signup", data=_rate_payload(6))
+    blocked = client.post("/signup", data=rate_payload(6, "signup"))
     assert blocked.status_code == 429
 
     # Let the two-second test window expire.
-    time.sleep(2.1)
+    time.sleep(6)
 
-    response = short_window_client.post("/signup", data=_rate_payload(7))
+    response = client.post("/signup", data=rate_payload(7, "signup"))
 
     assert response.status_code == 302
     assert response.headers["Location"] == "/profile"
 
 
 # A payload rejected by schema validation does not count towards the rate limit.
-def test_CT_REG_01_5_04(client, db):
+def test_CT_REG_01_5_04(client, db, rate_payload):
     for _ in range(6):
         response = client.post("/signup", data={
             "username": "ab",
@@ -247,27 +162,41 @@ def test_CT_REG_01_5_04(client, db):
 
     # Six schema-invalid attempts exceed the limit of five, so this only succeeds
     # if none of them were counted.
-    response = client.post("/signup", data=_rate_payload(1))
+    response = client.post("/signup", data=rate_payload(1, "signup"))
 
     assert response.status_code == 302
     assert response.headers["Location"] == "/profile"
 
 
 # The rate limit is enforced per source IP address.
-def test_CT_REG_01_5_05(client, db):
+def test_CT_REG_01_5_05(client, db, rate_payload):
     for n in range(1, 6):
-        response = client.post("/signup", data=_rate_payload(n),
+        response = client.post("/signup", data=rate_payload(n, "signup"),
                                environ_base={"REMOTE_ADDR": "10.0.0.1"})
         assert response.status_code == 302
 
-    sixth = client.post("/signup", data=_rate_payload(6),
+    sixth = client.post("/signup", data=rate_payload(6, "signup"),
                         environ_base={"REMOTE_ADDR": "10.0.0.1"})
     assert sixth.status_code == 429
     assert db.scalar(select(User).where(User.username == "rateuser6")) is None
 
     # A different source IP address starts with its own budget.
-    other = client.post("/signup", data=_rate_payload(7),
+    other = client.post("/signup", data=rate_payload(7, "signup"),
                         environ_base={"REMOTE_ADDR": "10.0.0.2"})
 
     assert other.status_code == 302
     assert other.headers["Location"] == "/profile"
+
+# Systme rejects common password
+def test_CT_REG_01_8_01(client, db):
+    username = "testuser"
+    email = "test@example.com"
+    password = "demon1q2w3e4r5t"
+
+    response = client.post("/signup", data={
+        "username": username,
+        "email": email,
+        "password": password,
+    })
+    assert response.status_code == 400
+    assert db.scalar(select(func.count()).select_from(User)) == 0

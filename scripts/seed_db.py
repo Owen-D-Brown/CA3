@@ -28,16 +28,18 @@ def insert_rows(db, table, header, rows):
     db.executemany(f'INSERT OR REPLACE INTO "{table}" ({columns}) VALUES ({placeholders})', rows)
 
 
-if not DB_PATH.is_file():
-    raise SystemExit(f"error: no database at {DB_PATH} (build one from db_init.sql first)")
+def seed_db(db_path=DB_PATH):
+    db_path = Path(db_path)
+    if not db_path.is_file():
+        raise SystemExit(f"error: no database at {DB_PATH} (build one from db_init.sql first)")
 
-db = sqlite3.connect(DB_PATH)
-db.execute("PRAGMA foreign_keys = ON")
+    db = sqlite3.connect(db_path)
+    db.execute("PRAGMA foreign_keys = ON")
 
-with db:
-    for table in TABLES:
-        header, rows = read_csv(ROOT / "seed" / f"{table}.csv")
-        insert_rows(db, table, header, rows)
-        print(f"{table}: {len(rows)} rows")
+    with db:
+        for table in TABLES:
+            header, rows = read_csv(ROOT / "seed" / f"{table}.csv")
+            insert_rows(db, table, header, rows)
+            print(f"{table}: {len(rows)} rows")
 
-print(f"done: {DB_PATH}")
+    print(f"done: {db_path}")

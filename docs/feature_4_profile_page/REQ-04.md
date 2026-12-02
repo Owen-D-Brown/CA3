@@ -1,0 +1,65 @@
+- **REQ-04** An authenticated user shall be able to view their profile page, with their username, their team (including the images of any pokemon selected)
+
+## LLDs 
+
+- **REQ-04-01** An authenticated user's team should be visible on their profile page.
+- **REQ-04-02** An authenticated user should be able to navigate to edit their team via a button
+
+## Code Needed:
+- /templates
+  - `user_profile.html`
+    - `displays`:
+      - `profile.user.id`
+      - `profile.user.username`
+      - `profile.user.is_public`
+      - `for member in profile.team`
+        - `member.slot_number`
+        - `<img>member.sprite_path</img>`
+        - `member.pokedex_number`
+        - `member.name`
+    - `interactables`:
+      - `button`
+        - `text`: "Edit Team"
+        - `action`: "get /team/edit"
+- /models
+    - `TeamPokemon` (team_pokemon_model.py)
+      - `id` 
+      - `user_id`
+      - `slot_number`
+      - `pokemon_id`
+    - `Pokemon` (pokemon_model.py)
+      - `id`
+      - `name`
+      - `pokedex_number`
+      - `sprite_path`
+    - `Note:` `profile` only displays pokemon and image, join data not required (id, name, dex no, image).
+- /repositories
+    - `team_pokemon_repository`
+      - `.list_by_user_id(session, user_id) -> list[tuple[TeamPokemon, Pokemon]]`
+- /services
+  - `UserProfileService` (user_profile_service.py)
+      - `Uses user_dao, team_dao`
+      - `UserProfile`
+        - `id`
+        - `username`
+        - `is_public`
+      - `TeamMember`
+        - `slot_number`
+        - `name`
+        - `pokedex_number`
+        - `sprite_path`
+      - `ProfileView`
+        - `user: UserProfile`
+        - `team: tuple[TeamMember, ...]`
+      - `.get_profile(db, user_id) -> ProfileView | None`
+  - `Note:` The TeamPokemon Pokemon tuple from the DAO is distilled into TeamMember DTO by assigning relevant fields
+- /app.py
+  - `/profile`
+  - `@login_required`
+  - `profile_service.get_profile(session, user_id)`
+    - `None` -> logout(), redirect to /
+    - `ProfileView` -> render_template("user_profile.html", profile=profile)
+  - `create_app()`
+    - `extensions`:
+      - `team_dao`
+      - `profile_service`

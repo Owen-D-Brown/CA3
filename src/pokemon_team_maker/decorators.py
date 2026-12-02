@@ -4,6 +4,7 @@ from flask import request, abort, render_template, current_app
 from functools import wraps
 
 from .app_logging import AppLogger
+from .password_validator import is_common_password
 
 wrapper_logger = AppLogger(__name__)
 
@@ -19,21 +20,23 @@ class UsernameFilterModel(FilterModel):
     def normalise_username(cls, value: str) -> str:
         return value.lower()
 
+
+
 class LoginPayloadFilter(UsernameFilterModel):
     password: str = Field(min_length=15, max_length=128)
 
 class SignupPayloadFilter(UsernameFilterModel):
     password: str = Field(min_length=15, max_length=128)
     email: EmailStr = Field(max_length=254)
+    @field_validator("password")
+    @classmethod
+    def reject_common_password(cls, password: str) -> str:
+        if is_common_password(password):
+            raise ValueError("common password")
+        return password
 
-def request_filter(
-    model: type[FilterModel],
-    source_type: str = "json",
-    error_template: str | None = None,
-    error_message: str | None = None,
-):
+def request_filter(model: type[FilterModel], source_type: str = "json", error_template: str | None = None, error_message: str | None = None, ):
     if source_type not in ("json", "form", "args"):
-
         raise ValueError(f"Unsupported source: {source_type}")
 
     def reject():

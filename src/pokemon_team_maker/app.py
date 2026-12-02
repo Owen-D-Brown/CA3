@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
+from pathlib import Path
 
-from flask import Flask, Blueprint, current_app, session, request, render_template, redirect, url_for
+from flask import Flask, Blueprint, current_app, session, request, render_template, redirect, url_for, abort
 from flask_wtf.csrf import CSRFProtect
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -10,12 +11,16 @@ from .session_auth import login_user, logout_user, login_required
 from .app_logging import AppLogger
 from .rate_limiter import RateLimiter
 from .repositories.login_attempts_repository import LoginRepository
+from .repositories.team_pokemon_repository import TeamPokemonRepository
 from .repositories.users_repository import UsersRepository
 from .services.auth_service import AuthService, AuthStatus, RegisterStatus
+from .services.user_profile_service import UserProfileService
 
 bp = Blueprint("main", __name__)
 logger = AppLogger("pokemon_team_maker")
 csrf = CSRFProtect()
+
+
 
 
 def create_app(database_url: str = "sqlite:///database.db", signup_attempts: int = 5, signup_window_seconds: float = 300.0, login_attempts: int = 5, login_window_seconds: float = 60.0) -> Flask:
@@ -30,11 +35,15 @@ def create_app(database_url: str = "sqlite:///database.db", signup_attempts: int
     }
     app.extensions["daos"] = {
         "user_dao": UsersRepository(),
-        "login_dao": LoginRepository()
+        "login_dao": LoginRepository(),
+        "team_dao": TeamPokemonRepository()
     }
     app.extensions["auth_service"] = AuthService(
         app.extensions["daos"]["user_dao"],
         app.extensions["daos"]["login_dao"]
+    )
+    app.extensions["profile_service"] = UserProfileService(
+        app.extensions["daos"]["user_dao"], app.extensions["daos"]["team_dao"]
     )
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     #app.config["SESSION_COOKIE_SECURE"] = True
@@ -50,8 +59,22 @@ def landing_page():
 
 @bp.get("/profile")
 @login_required
-def get_user_profile(current_user):
-    return render_template("user_profile.html", user=current_user)
+def get_user_profile():
+    SessionLocal = current_app.extensions["session_factory"]
+    profile_service = current_app.extensions["profile_service"]
+    with SessionLocal() as db_session:
+        profile = profile_service.get_profile(db_session, session["user_id"])
+
+    if profile is None:
+        logout_user()
+        return redirect(url_for(".get_login"))
+
+    return render_template("user_profile.html", profile=profile)
+
+@bp.get("/team/edit")
+@login_required
+def edit_team():
+    abort(501)
 
 @bp.get("/login")
 def get_login():
@@ -69,7 +92,7 @@ def post_logout():
 
 # Endpoint for submitting signup requests.
 @bp.post("/signup")
-@request_filter(SignupPayloadFilter, "form", error_template="signup.html", error_message="Invalid username, email or password format.")
+@request_filter(SignupPayloadFilter, "form", error_template="signup.html", error_message="Invalid username, email or password entry.")
 @rate_limiter("signup", "signup.html", "You are rate limited please try again later.")
 def post_signup(payload: SignupPayloadFilter):
 
@@ -87,8 +110,8 @@ def post_signup(payload: SignupPayloadFilter):
 
     match result.status:
         case RegisterStatus.CREATED:
-            login_user(result.user.id)
-            logger.info("signup_success user_id=%s source_ip=%s", result.user.id, client_ip)
+            login_user(result.user_id)
+            logger.info("signup_success user_id=%s source_ip=%s", result.user_id, client_ip)
             return redirect(url_for(".get_user_profile"))
 
         case RegisterStatus.DUPLICATE:
@@ -127,8 +150,8 @@ def post_login(payload: LoginPayloadFilter):
 
     match result.status:
         case AuthStatus.SUCCESS:
-            login_user(result.user.id)
-            logger.info("login_success user_id=%s source_ip=%s", result.user.id, client_ip)
+            login_user(result.user_id)
+            logger.info("login_success user_id=%s source_ip=%s", result.user_id, client_ip)
             return redirect(url_for(".get_user_profile"))
 
         case AuthStatus.INVALID_CREDENTIALS:

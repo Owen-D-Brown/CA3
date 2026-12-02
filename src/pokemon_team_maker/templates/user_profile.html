@@ -7,22 +7,37 @@
 </head>
 <body>
 <main>
-  <h1>Welcome, {{ user.username }}</h1>
+  <h1>Welcome, {{ profile.user.username }}</h1>
 
   <dl>
     <dt>User ID</dt>
-    <dd>{{ user.id }}</dd>
+    <dd>{{ profile.user.id }}</dd>
 
     <dt>Username</dt>
-    <dd>{{ user.username }}</dd>
-
-    <dt>Email</dt>
-    <dd>{{ user.email }}</dd>
+    <dd>{{ profile.user.username }}</dd>
 
     <dt>Profile Visibility</dt>
-    <dd>{{ "Public" if user.is_public else "Private" }}</dd>
+    <dd>{{ "Public" if profile.user.is_public else "Private" }}</dd>
   </dl>
 
+  <h2>Team</h2>
+  <ul>
+    {% for member in profile.team %}
+    <li>
+      <span>Slot {{ member.slot_number }}:</span>
+      {% if member.sprite_path %}
+      <img src="{{ url_for('static', filename=member.sprite_path) }}" alt="{{ member.name }}">
+      {% endif %}
+      <span>{{ member.name }} (#{{ member.pokedex_number }})</span>
+    </li>
+    {% else %}
+    <li>No Pokemon selected.</li>
+    {% endfor %}
+  </ul>
+
+  <form method="get" action="{{ url_for('main.edit_team') }}">
+    <button type="submit">Edit Team</button>
+  </form>
   <form method="post" action="{{ url_for('main.post_logout') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit">Logout</button>
