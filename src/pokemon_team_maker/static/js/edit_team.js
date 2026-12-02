@@ -1,7 +1,7 @@
 async function loadPokemon(select) {
     const card = select.closest(".team-card");
 
-    // Hide Pokémon-specific controls if no Pokémon is selected.
+    // Hide Pokémon-specific controls if no Pokémon is selected
     card.querySelector(".slot-card").hidden = !select.value;
 
     if (!select.value) {

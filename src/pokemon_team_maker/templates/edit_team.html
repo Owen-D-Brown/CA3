@@ -3,13 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Profile</title>
     <script src="{{ url_for('static', filename='js/edit_team.js') }}" defer></script>
 </head>
 <body>
         {% macro stat_row(slot, name, base, investment, total) %}
         <div class="stat-row">
-            <label for="s{{ slot.slot_number }}-{{ name }}">{{ name | replace("_", " ") | title }}</label>
+            <label for="s{{ slot.slot_number }}-{{ name }}">{{ name }}</label>
             <input
                     id="s{{ slot.slot_number }}-{{ name }}"
                     class="stat"
