@@ -67,8 +67,6 @@ class StatRowDTO:
     investment: int
     total: int
 
-STAT_MAX = 32
-STAT_BUDGET = 66
 
 @dataclass(frozen=True)
 class TeamSlotDTO:
@@ -127,8 +125,8 @@ class TeamSlotDTO:
         return self.pokemon.stats if self.pokemon is not None else None
 
     stat_adjustments: PokemonStatBlockDTO
-    stat_budget: int = STAT_BUDGET
-    stat_max: int = STAT_MAX
+    stat_budget = 66
+    stat_max = 32
 
     @property
     def total_stats(self) -> PokemonStatBlockDTO | None:

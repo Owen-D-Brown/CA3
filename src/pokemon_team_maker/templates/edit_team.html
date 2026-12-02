@@ -6,122 +6,121 @@
     <title>Profile</title>
 </head>
 <body>
-<main>
-    <h1>Welcome, {{ profile.user.username }}</h1>
+        {% macro card(slot, view) %}
+        <fieldset class="team-card" data-slot="{{slot.slot_number}}" data-budget="{{slot.stat_budget}}">
+            <h3>Slot {{slot.slot_number}}</h3>
 
-    {% macro card(slot, view) %}
-    <fieldset class="team-card" data-slot="{{slot.slot_number}}" data-budget="{{slot.stat_budget}}">
-        <h3>Slot {{slot.slot_number}}</h3>
+            <label>Pokemon:
+                <select class="pokemon">
+                    {% for option in view.pokemon_options%}
+                    <option value="{{option.id}}">{{option.name}}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <div class="slot-card" {% if not slot.pokemon %} hidden {% endif %}>
+                <img class="sprite" {% if slot.sprite_path is not None %} src="{{ url_for('static', filename=slot.pokemon.sprite_path) }} {% endif %}">
 
-        <label>Pokemon: {{slot.pokemon.name}}
-            <select class="pokemon">
-                {% for option in view.pokemon_options%}
-                <optios value="{{option.id}}">{{option.name}}</optios>
+                <label>Ability:
+                    <select class="ability">
+                        {% for ability in slot.pokemon.abilities %}
+                        <option value="{{ ability.id }}" {% if ability.id == slot.ability_id %}selected{% endif %}>
+                            {{ ability.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label class="nature">Nature:
+                    <select class="nature">
+                        {% for nature in view.natures %}
+                        <option value="{{ nature.id }}" {% if nature.id == slot.nature_id %}selected{% endif %}>
+                            {{ nature.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label> Move 1:
+                    <select class="move">
+                        <option value="">None</option>
+                        {% for move in slot.pokemon.moves %}
+                        <option value="{{move.id}}" {% if move.id == slot.move_1_id %} selected {% endif %} >
+                            {{move.name}}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label> Move 2:
+                    <select class="move">
+                        <option value="">None</option>
+                        {% for move in slot.pokemon.moves %}
+                        <option value="{{move.id}}" {% if move.id == slot.move_2_id %} selected {% endif %} >
+                            {{move.name}}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label> Move 3:
+                    <select class="move">
+                        <option value="">None</option>
+                        {% for move in slot.pokemon.moves %}
+                        <option value="{{move.id}}" {% if move.id == slot.move_3_id %} selected {% endif %} >
+                            {{move.name}}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label> Move 4:
+                    <select class="move">
+                        <option value="">None</option>
+                        {% for move in slot.pokemon.moves %}
+                        <option value="{{move.id}}" {% if move.id == slot.move_4_id %} selected {% endif %} >
+                            {{move.name}}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                {% for stat in slot.stat_rows or [] %}
+                <div class="stat-row">
+
+                    <label> {{stat.name}}
+                    </label>
+
+                    <input
+                            id="s{{ slot.slot_number }}-{{ stat.name }}"
+                            class="stat"
+                            type="number"
+                            min="0"
+                            max="32"
+                            step="1"
+                            value="{{ stat.investment }}"
+                            data-base="{{ stat.base }}"
+                    >
+                    <span class="total">{{ stat.total }}</span>
+                </div>
                 {% endfor %}
-            </select>
-        </labeL>
+                <p class="budget">
+                    Stat budget: {{ slot.stat_budget - (slot.remaining_budget or 0)}} / 66
+                </p>
+            </div>
+        </fieldset>
+        {% endmacro %}
 
-        {% if slot.pokemon %}
-        <img class="sprite" src="{{ url_for('static', filename=slot.pokemon.sprite_path) }}">
-        <label>Ability:
-            <select class="ability">
-                {% for ability in slot.pokemon.abilities %}
-                <option value="{{ ability.id }}" {% if ability.id == slot.ability_id %}selected{% endif %}>
-                    {{ ability.name }}
-                </option>
-                {% endfor %}
-            </select>
-        </label>
+        <main>
+            <h2>Edit Team</h2>
 
-        <label> Move 1:
-            <select class="move">
-                <option value="">None</option>
-                {% for move in slot.pokemon.moves %}
-                <option value="{{move.id}}" {% if move.id == slot.move_1_id %} selected {% endif %} >
-                    {{move.name}}
-                </option>
-                {% endfor %}
-            </select>
-        </label>
-
-        <label> Move 2:
-            <select class="move">
-                <option value="">None</option>
-                {% for move in slot.pokemon.moves %}
-                <option value="{{move.id}}" {% if move.id == slot.move_2_id %} selected {% endif %} >
-                    {{move.name}}
-                </option>
-                {% endfor %}
-            </select>
-        </label>
-
-        <label> Move 3:
-            <select class="move">
-                <option value="">None</option>
-                {% for move in slot.pokemon.moves %}
-                <option value="{{move.id}}" {% if move.id == slot.move_3_id %} selected {% endif %} >
-                    {{move.name}}
-                </option>
-                {% endfor %}
-            </select>
-        </label>
-
-        <label> Move 4:
-            <select class="move">
-                <option value="">None</option>
-                {% for move in slot.pokemon.moves %}
-                <option value="{{move.id}}" {% if move.id == slot.move_4_id %} selected {% endif %} >
-                    {{move.name}}
-                </option>
-                {% endfor %}
-            </select>
-        </label>
-
-
-
-
-
-
-
-
-
-
-    <dl>
-        <dt>User ID</dt>
-        <dd>{{ profile.user.id }}</dd>
-
-        <dt>Username</dt>
-        <dd>{{ profile.user.username }}</dd>
-
-        <dt>Profile Visibility</dt>
-        <dd>{{ "Public" if profile.user.is_public else "Private" }}</dd>
-    </dl>
-
-    <h2>Team</h2>
-    <ul>
-        {% for member in profile.team %}
-        <li>
-            <span>Slot {{ member.slot_number }}:</span>
-            {% if member.sprite_path %}
-            <img src="{{ url_for('static', filename=member.sprite_path) }}" alt="{{ member.name }}">
-            {% endif %}
-            <span>{{ member.name }} (#{{ member.pokedex_number }})</span>
-        </li>
-        {% else %}
-        <li>No Pokemon selected.</li>
-        {% endfor %}
-    </ul>
-
-    <form method="get" action="{{ url_for('main.edit_team') }}">
-        <button type="submit">Edit Team</button>
-    </form>
-    <form method="post" action="{{ url_for('main.post_logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-    <form method="get" action="{{ url_for('main.landing_page') }}">
-        <button type="submit">Home</button>
-    </form>
-</main>
+            <form id="team-form">
+                <div class="team-grid">
+                    {% for slot in view.slots %}
+                    {{ card(slot, view) }}
+                    {% endfor %}
+                </div>
+                <button type="submit">Save team</button>
+            </form>
+        </main>
 </body>
 </html>
