@@ -28,13 +28,13 @@ class EditTeamRepository:
     def get_team_rows(self, session: Session, user_id: int) -> list[tuple[TeamPokemon, Pokemon]]:
         stmt = (
             select(TeamPokemon, Pokemon)
-            .join(Pokemon, TeamPokemon.id == Pokemon.id)
+            .join(Pokemon, TeamPokemon.pokemon_id == Pokemon.id)
             .where(TeamPokemon.user_id == user_id)
             .order_by(TeamPokemon.slot_number)
         )
         return session.execute(stmt).all()
 
-    def get_all_pokemon(self, session: Session, pokemon_id: int):
+    def get_all_pokemon(self, session: Session):
         return list(session.scalars(select(Pokemon).order_by(Pokemon.pokedex_number)))
 
     def get_pokemon_by_id(self, session: Session, pokemon_id: int):
@@ -50,7 +50,7 @@ class EditTeamRepository:
 
         stmt = (
             select(PokemonAbility.pokemon_id, Ability)
-            .join(Ability, PokemonAbility.id == Ability.id)
+            .join(Ability, PokemonAbility.ability_id == Ability.id)
             .where(PokemonAbility.pokemon_id.in_(pokemon_ids))
             .order_by(Ability.name)
         )
@@ -84,6 +84,12 @@ class EditTeamRepository:
             PokemonMove.pokemon_id == pokemon_id
         )
         return set(session.scalars(stmt))
+
+    def get_multiple_pokemon(self, session: Session, pokemon_ids: set[int]) -> dict[int, Pokemon]:
+        if not pokemon_ids:
+            return {}
+        stmt = select(Pokemon).where(Pokemon.id.in_(pokemon_ids))
+        return {pokemon.id: pokemon for pokemon in session.scalars(stmt)}
 
     def replace_all_members_for_user(self, session: Session, user_id: int, rows: list[TeamPokemon]) -> None:
         session.execute(delete(TeamPokemon).where(TeamPokemon.user_id == user_id))

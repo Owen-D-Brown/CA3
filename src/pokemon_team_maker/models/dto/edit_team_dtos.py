@@ -66,6 +66,7 @@ STAT_BUDGET = 66
 @dataclass(frozen=True)
 class TeamSlotDTO:
     pokemon: PokemonDTO | None
+    ability_id: int | None
     slot_number: int
     move_1_id: int | None
     move_2_id: int | None
@@ -115,8 +116,8 @@ class TeamSlotDTO:
             hp=base.hp + adjust.hp,
             attack=base.attack + adjust.attack,
             defense=base.defense + adjust.defense,
-            sp_attack=base.special_attack + adjust.special_attack,
-            sp_defense=base.special_defense + adjust.special_defense,
+            special_attack=base.special_attack + adjust.special_attack,
+            special_defense=base.special_defense + adjust.special_defense,
             speed=base.speed + adjust.speed,
         ) if self.pokemon is not None else None
 
