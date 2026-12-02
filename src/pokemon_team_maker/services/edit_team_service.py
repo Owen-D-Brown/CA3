@@ -5,8 +5,7 @@ from operator import add
 from sqlalchemy.orm import Session
 
 from src.pokemon_team_maker.models.ability_model import Ability
-from src.pokemon_team_maker.models.dto.edit_team_dtos import EditTeamDTO, TeamSlotDTO, PokemonStatBlockDTO, PokemonDTO, \
-    PokemonMoveDTO, PokemonAbilityDTO, PokemonNatureDTO, PokemonOptionsDTO
+from src.pokemon_team_maker.models.dto.edit_team_dtos import EditTeamDTO, TeamSlotDTO, PokemonStatBlockDTO, PokemonDTO, PokemonMoveDTO, PokemonAbilityDTO, PokemonNatureDTO, PokemonOptionsDTO
 from src.pokemon_team_maker.models.move_model import Move
 from src.pokemon_team_maker.models.pokemon_model import Pokemon
 from src.pokemon_team_maker.repositories.edit_team_repository import EditTeamRepository

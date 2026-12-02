@@ -60,6 +60,13 @@ class PokemonDTO:
     moves: tuple[PokemonMoveDTO, ...]
     abilities: tuple[PokemonAbilityDTO, ...]
 
+@dataclass(frozen=True)
+class StatRowDTO:
+    name: str
+    base: int
+    investment: int
+    total: int
+
 STAT_MAX = 32
 STAT_BUDGET = 66
 
@@ -84,6 +91,17 @@ class TeamSlotDTO:
 
         return None
 
+
+    @property
+    def ability(self) -> PokemonAbilityDTO | None:
+        if self.pokemon is None:
+            return None
+        for ability in self.pokemon.abilities:
+            if ability.id == self.ability_id:
+                return ability
+        return None
+
+
     @property
     def move_1(self) -> PokemonMoveDTO | None:
         return self._get_move_by_id(self.move_1_id)
@@ -99,6 +117,10 @@ class TeamSlotDTO:
     @property
     def move_4(self) -> PokemonMoveDTO | None:
         return self._get_move_by_id(self.move_4_id)
+
+    @property
+    def move_ids(self) -> tuple[int | None, int | None, int | None, int | None]:
+        return (self.move_1_id, self.move_2_id, self.move_3_id, self.move_4_id)
 
     @property
     def base_stats(self) -> PokemonStatBlockDTO | None:
@@ -127,6 +149,23 @@ class TeamSlotDTO:
         a = self.stat_adjustments
         spent = a.hp + a.attack + a.defense + a.special_attack + a.special_defense + a.speed
         return self.stat_budget - spent if self.pokemon is not None else None
+
+    @property
+    def stat_rows(self) -> tuple[StatRowDTO, ...] | None:
+
+        return (
+            StatRowDTO("hp", self.pokemon.stats.hp, self.stat_adjustments.hp, self.total_stats.hp),
+
+            StatRowDTO("attack", self.pokemon.stats.attack, self.stat_adjustments.attack, self.total_stats.attack),
+
+            StatRowDTO("defense", self.pokemon.stats.defense, self.stat_adjustments.defense, self.total_stats.defense),
+
+            StatRowDTO("special_attack", self.pokemon.stats.special_attack, self.stat_adjustments.special_attack, self.total_stats.special_attack),
+
+            StatRowDTO("special_defense", self.pokemon.stats.special_defense, self.stat_adjustments.special_defense, self.total_stats.special_defense),
+
+            StatRowDTO("speed", self.pokemon.stats.speed, self.stat_adjustments.speed, self.total_stats.speed)
+        ) if self.pokemon is not None else None
 
 @dataclass(frozen=True)
 class PokemonOptionsDTO:

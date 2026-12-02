@@ -6,6 +6,8 @@ from flask_wtf.csrf import CSRFProtect
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
+from src.pokemon_team_maker.repositories.edit_team_repository import EditTeamRepository
+from src.pokemon_team_maker.services.edit_team_service import EditTeamService
 from .decorators import request_filter, rate_limiter, LoginPayloadFilter, SignupPayloadFilter
 from .session_auth import login_user, logout_user, login_required
 from .app_logging import AppLogger
@@ -36,7 +38,8 @@ def create_app(database_url: str = "sqlite:///database.db", signup_attempts: int
     app.extensions["daos"] = {
         "user_dao": UsersRepository(),
         "login_dao": LoginRepository(),
-        "team_dao": TeamPokemonRepository()
+        "team_dao": TeamPokemonRepository(),
+        "edit_team_dao": EditTeamRepository()
     }
     app.extensions["auth_service"] = AuthService(
         app.extensions["daos"]["user_dao"],
@@ -44,6 +47,9 @@ def create_app(database_url: str = "sqlite:///database.db", signup_attempts: int
     )
     app.extensions["profile_service"] = UserProfileService(
         app.extensions["daos"]["user_dao"], app.extensions["daos"]["team_dao"]
+    )
+    app.extensions["edit_team_service"] = EditTeamService(
+        app.extensions["daos"]["edit_team_dao"]
     )
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     #app.config["SESSION_COOKIE_SECURE"] = True
@@ -56,6 +62,17 @@ def create_app(database_url: str = "sqlite:///database.db", signup_attempts: int
 @bp.get("/")
 def landing_page():
     return render_template("landing.html")
+
+@bp.get("/team/edit")
+def edit_team():
+    user_id = session["user_id"]
+    SessionLocal = current_app.extensions["session_factory"]
+    edit_team_service = current_app.extensions["edit_team_service"]
+
+    with SessionLocal() as db_session:
+        edit_team_slots = edit_team_service.get_edit_team(db_session, user_id)
+
+    return render_template("edit_team.html", team=edit_team_slots)
 
 @bp.get("/profile")
 @login_required
