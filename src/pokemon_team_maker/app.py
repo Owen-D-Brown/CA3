@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -64,6 +65,7 @@ def landing_page():
     return render_template("landing.html")
 
 @bp.get("/team/edit")
+@login_required
 def edit_team():
     user_id = session["user_id"]
     SessionLocal = current_app.extensions["session_factory"]
@@ -72,7 +74,18 @@ def edit_team():
     with SessionLocal() as db_session:
         edit_team_slots = edit_team_service.get_edit_team(db_session, user_id)
 
-    return render_template("edit_team.html", team=edit_team_slots)
+    return render_template("edit_team.html", view=edit_team_slots)
+
+@bp.get("/team/edit/pokemon/<int:pokemon_id>")
+@login_required
+def get_team_pokemon(pokemon_id):
+    SessionLocal = current_app.extensions["session_factory"]
+    edit_team_service = current_app.extensions["edit_team_service"]
+    with SessionLocal() as db_session:
+            dto = edit_team_service.get_pokemon_dto(db_session, pokemon_id)
+    if dto is None:
+        return {"error": "Pokemon not found."}, 404
+    return asdict(dto)
 
 @bp.get("/profile")
 @login_required
@@ -87,11 +100,6 @@ def get_user_profile():
         return redirect(url_for(".get_login"))
 
     return render_template("user_profile.html", profile=profile)
-
-@bp.get("/team/edit")
-@login_required
-def edit_team():
-    abort(501)
 
 @bp.get("/login")
 def get_login():

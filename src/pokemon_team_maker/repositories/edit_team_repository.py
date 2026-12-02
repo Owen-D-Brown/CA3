@@ -15,6 +15,7 @@ from sqlalchemy import select, delete
 from sqlalchemy.orm import Session
 
 from src.pokemon_team_maker.models.ability_model import Ability
+from src.pokemon_team_maker.models.dto.edit_team_dtos import PokemonDTO
 from src.pokemon_team_maker.models.move_model import Move
 from src.pokemon_team_maker.models.nature_model import Nature
 from src.pokemon_team_maker.models.pokemon_ability_model import PokemonAbility
@@ -90,6 +91,11 @@ class EditTeamRepository:
             return {}
         stmt = select(Pokemon).where(Pokemon.id.in_(pokemon_ids))
         return {pokemon.id: pokemon for pokemon in session.scalars(stmt)}
+
+
+        abilities = self.dao.get_abilities_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
+        moves = self.dao.get_moves_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
+        return self._generate_pokemon_dto(mon, abilities, moves)
 
     def replace_all_members_for_user(self, session: Session, user_id: int, rows: list[TeamPokemon]) -> None:
         session.execute(delete(TeamPokemon).where(TeamPokemon.user_id == user_id))

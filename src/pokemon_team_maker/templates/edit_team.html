@@ -4,8 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Profile</title>
+    <script src="{{ url_for('static', filename='js/edit_team.js') }}" defer></script>
 </head>
 <body>
+        {% macro stat_row(slot, name, base, investment, total) %}
+        <div class="stat-row">
+            <label for="s{{ slot.slot_number }}-{{ name }}">{{ name | replace("_", " ") | title }}</label>
+            <input
+                    id="s{{ slot.slot_number }}-{{ name }}"
+                    class="stat"
+                    name="{{ name }}"
+                    type="number"
+                    min="0"
+                    max="32"
+                    step="1"
+                    value="{{ investment }}"
+                    data-base="{{ base }}"
+            >
+            <span class="total">{{ total }}</span>
+        </div>
+        {% endmacro %}
         {% macro card(slot, view) %}
         <fieldset class="team-card" data-slot="{{slot.slot_number}}" data-budget="{{slot.stat_budget}}">
             <h3>Slot {{slot.slot_number}}</h3>
@@ -18,8 +36,7 @@
                 </select>
             </label>
             <div class="slot-card" {% if not slot.pokemon %} hidden {% endif %}>
-                <img class="sprite" {% if slot.sprite_path is not None %} src="{{ url_for('static', filename=slot.pokemon.sprite_path) }} {% endif %}">
-
+                <img class="sprite" {% if slot.pokemon and slot.pokemon.sprite_path %}src="{{ url_for('static', filename=slot.pokemon.sprite_path) }}"{% endif %}>
                 <label>Ability:
                     <select class="ability">
                         {% for ability in slot.pokemon.abilities %}
@@ -84,25 +101,15 @@
                     </select>
                 </label>
 
-                {% for stat in slot.stat_rows or [] %}
-                <div class="stat-row">
-
-                    <label> {{stat.name}}
-                    </label>
-
-                    <input
-                            id="s{{ slot.slot_number }}-{{ stat.name }}"
-                            class="stat"
-                            type="number"
-                            min="0"
-                            max="32"
-                            step="1"
-                            value="{{ stat.investment }}"
-                            data-base="{{ stat.base }}"
-                    >
-                    <span class="total">{{ stat.total }}</span>
-                </div>
-                {% endfor %}
+                {% if slot.stat_rows %}
+                    {% for stat in slot.stat_rows %}
+                        {{ stat_row(slot, stat.name, stat.base, stat.investment, stat.total) }}
+                    {% endfor %}
+                {% else %}
+                    {% for name in ["hp", "attack", "defense", "special_attack", "special_defense", "speed"] %}
+                        {{ stat_row(slot, name, 0, 0, 0) }}
+                    {% endfor %}
+                {% endif %}
                 <p class="budget">
                     Stat budget: {{ slot.stat_budget - (slot.remaining_budget or 0)}} / 66
                 </p>

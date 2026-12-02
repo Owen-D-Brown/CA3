@@ -125,6 +125,10 @@ class EditTeamService:
             )
         )
 
-
-
-
+    def get_pokemon_dto(self, session: Session, pokemon_id: int) -> PokemonDTO | None:
+        mon = self.dao.get_pokemon_by_id(session, pokemon_id)
+        if mon is None:
+            return None
+        abilities = self.dao.get_abilities_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
+        moves = self.dao.get_moves_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
+        return self._generate_pokemon_dto(mon, abilities, moves)
