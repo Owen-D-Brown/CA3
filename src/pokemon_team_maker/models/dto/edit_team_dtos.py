@@ -72,6 +72,7 @@ class StatRowDTO:
 class TeamSlotDTO:
     pokemon: PokemonDTO | None
     ability_id: int | None
+    nickname: str | None
     slot_number: int
     move_1_id: int | None
     move_2_id: int | None
@@ -180,6 +181,7 @@ class EditTeamDTO:
 class TeamSlotInputDTO:
     slot_number: int
     pokemon_id: int
+    nickname: str | None
     ability_id: int
     nature_id: int
     moves: tuple[int, ...]

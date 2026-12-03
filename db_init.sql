@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS "team_pokemon" (
         "user_id" INTEGER NOT NULL,
         "slot_number" INTEGER NOT NULL CHECK("slot_number" BETWEEN 1 AND 6),
         "pokemon_id" INTEGER NOT NULL,
+        "nickname" TEXT,
         "move_1_id" INTEGER,
         "move_2_id" INTEGER,
         "move_3_id" INTEGER,

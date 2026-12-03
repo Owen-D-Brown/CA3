@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, Integer
+from sqlalchemy import ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base_model import Base
@@ -13,6 +13,7 @@ class TeamPokemon(Base):
     )
     slot_number: Mapped[int] = mapped_column(Integer, nullable=False)
     pokemon_id: Mapped[int] = mapped_column(ForeignKey("pokemon.id"), nullable=False)
+    nickname: Mapped[str | None] = mapped_column(String, nullable=True)
 
     ability_id: Mapped[int] = mapped_column(ForeignKey("abilities.id"), nullable=False)
     nature_id: Mapped[int] = mapped_column(ForeignKey("natures.id"), nullable=False)

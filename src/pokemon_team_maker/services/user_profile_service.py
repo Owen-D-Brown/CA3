@@ -19,6 +19,7 @@ class TeamMember:
     name: str
     pokedex_number: int
     sprite_path: str | None
+    nickname: str | None
 
 @dataclass(frozen=True)
 class ProfileView:
@@ -49,7 +50,8 @@ class UserProfileService:
                 tp.slot_number,
                 mon.name,
                 mon.pokedex_number,
-                mon.sprite_path
+                mon.sprite_path,
+                tp.nickname
             )
             for tp, mon in rows)
 

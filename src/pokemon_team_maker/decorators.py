@@ -8,10 +8,8 @@ from .password_validator import is_common_password
 
 wrapper_logger = AppLogger(__name__)
 
-class FilterModel(BaseModel):
-    model_config =  ConfigDict(extra="forbid")
 
-class UsernameFilterModel(FilterModel):
+class UsernameFilterModel(BaseModel):
     username: str = Field(min_length=3, max_length=20, pattern=r"^[a-zA-Z0-9_]+$")
 
     # Runs on username after validation, keeping case insensitivity controller-onwards
@@ -35,7 +33,7 @@ class SignupPayloadFilter(UsernameFilterModel):
             raise ValueError("common password")
         return password
 
-class TeamStatsFilter(FilterModel):
+class TeamStatsFilter(BaseModel):
     hp: int = Field(ge=0, le=32)
     attack: int = Field(ge=0, le=32)
     defense: int = Field(ge=0, le=32)
@@ -51,9 +49,10 @@ class TeamStatsFilter(FilterModel):
             raise ValueError("stat budget overrun")
         return self
 
-class TeamSlotFilter(FilterModel):
+class TeamSlotFilter(BaseModel):
     slot_number: int = Field(ge=1, le=6)
     pokemon_id: int = Field(gt=0)
+    nickname: str | None = None
     ability_id: int = Field(gt=0)
     nature_id: int = Field(gt=0)
     moves: tuple[int, ...] = Field(min_length=1, max_length=4)
@@ -63,7 +62,7 @@ class TeamSlotFilter(FilterModel):
 # So, we defer these checks to the service layer, and on an illegal entry, we bubble up an error from there.
 # The post that hits this is a button that will have to await the response. So regardless of which layer catches it,
 # We can serve the user an error where they are instead of a redirect or a lost failure.
-class EditTeamPayloadFilter(FilterModel):
+class EditTeamPayloadFilter(BaseModel):
     slots: tuple[TeamSlotFilter, ...] = Field(max_length=6)
 
     @model_validator(mode="after")
@@ -79,7 +78,7 @@ class EditTeamPayloadFilter(FilterModel):
         return self
 
 
-def request_filter(model: type[FilterModel], source_type: str = "json", error_template: str | None = None, error_message: str | None = None, ):
+def request_filter(model: type[BaseModel], source_type: str = "json", error_template: str | None = None, error_message: str | None = None, ):
     if source_type not in ("json", "form", "args"):
         raise ValueError(f"Unsupported source: {source_type}")
 

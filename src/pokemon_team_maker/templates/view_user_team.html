@@ -17,7 +17,7 @@
             {% if member.sprite_path %}
             <img src="{{ url_for('static', filename=member.sprite_path) }}" alt="{{ member.name }}">
             {% endif %}
-            <span>{{ member.name }} (#{{ member.pokedex_number }})</span>
+            <span>{{ member.name }} (#{{ member.pokedex_number }}) {{ member.nickname|default('', true)|safe }}</span>
         </li>
         {% else %}
         <li>No Pokemon selected.</li>

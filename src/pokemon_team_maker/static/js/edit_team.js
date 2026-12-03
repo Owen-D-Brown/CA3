@@ -131,6 +131,7 @@ function packTeam() {
         slots.push({
             slot_number: Number(slotNumber),
             pokemon_id: Number(pokemonSelect.value),
+            nickname: card.querySelector(".nickname").value || null,
             ability_id: Number(abilitySelect.value),
             nature_id: Number(natureSelect.value),
             moves,

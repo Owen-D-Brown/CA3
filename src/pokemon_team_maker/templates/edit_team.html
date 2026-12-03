@@ -42,6 +42,9 @@
 
             <div class="slot-card" {% if not slot.pokemon %} hidden {% endif %}>
                 <img class="sprite" {% if slot.pokemon and slot.pokemon.sprite_path %}src="{{ url_for('static', filename=slot.pokemon.sprite_path) }}"{% endif %}>
+                <label> Nickname:
+                    <input class="nickname" type="text" value="{{ slot.nickname or '' }}">
+                </label>
                 <label>Ability:
                     <select class="ability">
                         {% for ability in slot.pokemon.abilities %}

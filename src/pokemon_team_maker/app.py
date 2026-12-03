@@ -181,6 +181,7 @@ def save_edit_team(payload: EditTeamPayloadFilter):
             TeamSlotInputDTO(
                 slot_number=slot.slot_number,
                 pokemon_id=slot.pokemon_id,
+                nickname=slot.nickname,
                 ability_id=slot.ability_id,
                 nature_id=slot.nature_id,
                 moves=slot.moves,
