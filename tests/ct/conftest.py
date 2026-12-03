@@ -4,6 +4,7 @@ from sqlalchemy.orm import sessionmaker
 
 from src.pokemon_team_maker.app import create_app
 from src.pokemon_team_maker.models.login_attempt_model import LoginAttempt
+from src.pokemon_team_maker.models.team_pokemon_model import TeamPokemon
 from src.pokemon_team_maker.models.user_model import User
 from src.pokemon_team_maker.password_validator import hash_password
 
@@ -29,6 +30,7 @@ def db(test_db_url):
 
 @pytest.fixture(autouse=True)
 def clean_database(db):
+    db.execute(delete(TeamPokemon))
     db.execute(delete(LoginAttempt))
     db.execute(delete(User))
     db.commit()

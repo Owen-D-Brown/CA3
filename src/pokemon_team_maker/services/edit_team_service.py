@@ -2,16 +2,18 @@ from dataclasses import dataclass
 from enum import Enum, auto
 from operator import add
 
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from src.pokemon_team_maker.models.ability_model import Ability
-from src.pokemon_team_maker.models.dto.edit_team_dtos import EditTeamDTO, TeamSlotDTO, PokemonStatBlockDTO, PokemonDTO, PokemonMoveDTO, PokemonAbilityDTO, PokemonNatureDTO, PokemonOptionsDTO
+from src.pokemon_team_maker.models.dto.edit_team_dtos import EditTeamDTO, TeamSlotDTO, PokemonStatBlockDTO, PokemonDTO, \
+    PokemonMoveDTO, PokemonAbilityDTO, PokemonNatureDTO, PokemonOptionsDTO, EditTeamInputDTO
 from src.pokemon_team_maker.models.move_model import Move
 from src.pokemon_team_maker.models.pokemon_model import Pokemon
+from src.pokemon_team_maker.models.team_pokemon_model import TeamPokemon
 from src.pokemon_team_maker.repositories.edit_team_repository import EditTeamRepository
 
 
-@dataclass(frozen=True)
 class SaveStatus(Enum):
     SAVED = auto()
     INVALID = auto()
@@ -132,3 +134,80 @@ class EditTeamService:
         abilities = self.dao.get_abilities_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
         moves = self.dao.get_moves_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
         return self._generate_pokemon_dto(mon, abilities, moves)
+
+    def _is_legal(self, session: Session, team: EditTeamInputDTO) -> bool:
+        if not team.slots:
+            return True
+
+        pokemon_ids = {slot.pokemon_id for slot in team.slots}
+
+        pokemon_by_id = self.dao.get_multiple_pokemon(session, pokemon_ids)
+        if set(pokemon_by_id) != pokemon_ids:
+            return False
+
+        abilities = self.dao.get_abilities_for_pokemon_ids(session, pokemon_ids)
+        moves = self.dao.get_moves_for_pokemon_ids(session, pokemon_ids)
+        nature_ids = {nature.id for nature in self.dao.get_natures(session)}
+
+        for slot in team.slots:
+            if slot.nature_id not in nature_ids:
+                return False
+
+            legal_ability_ids = {
+                ability.id for ability in abilities.get(slot.pokemon_id, [])
+            }
+            if slot.ability_id not in legal_ability_ids:
+                return False
+
+            legal_move_ids = {
+                move.id for move in moves.get(slot.pokemon_id, [])
+            }
+            for move_id in slot.moves:
+                if move_id not in legal_move_ids:
+                    return False
+
+        return True
+
+    def _to_team_rows(self, user_id: int, team: EditTeamInputDTO) -> list[TeamPokemon]:
+        rows = []
+
+        for slot in team.slots:
+            move_ids = list(slot.moves)
+            while len(move_ids) < 4:
+                move_ids.append(None)
+            rows.append(
+                TeamPokemon(
+                    user_id=user_id,
+                    slot_number=slot.slot_number,
+                    pokemon_id=slot.pokemon_id,
+                    ability_id=slot.ability_id,
+                    nature_id=slot.nature_id,
+                    move_1_id=move_ids[0],
+                    move_2_id=move_ids[1],
+                    move_3_id=move_ids[2],
+                    move_4_id=move_ids[3],
+                    hp=slot.stats.hp,
+                    attack=slot.stats.attack,
+                    defense=slot.stats.defense,
+                    special_attack=slot.stats.special_attack,
+                    special_defense=slot.stats.special_defense,
+                    speed=slot.stats.speed,
+                )
+            )
+
+        return rows
+
+    def save_user_team(self, session: Session, user_id: int, team_pokemon: EditTeamInputDTO) -> SaveResult:
+        if not self._is_legal(session, team_pokemon):
+            return SaveResult(SaveStatus.INVALID)
+
+        rows = self._to_team_rows(user_id, team_pokemon)
+
+        try:
+            self.dao.replace_all_members_for_user(session, user_id, rows)
+            session.commit()
+        except SQLAlchemyError:
+            session.rollback()
+            return SaveResult(SaveStatus.DB_ERROR)
+
+        return SaveResult(SaveStatus.SAVED)

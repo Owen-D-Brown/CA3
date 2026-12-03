@@ -7,9 +7,10 @@ from flask_wtf.csrf import CSRFProtect
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
+from src.pokemon_team_maker.models.dto.edit_team_dtos import EditTeamInputDTO, PokemonStatBlockDTO, TeamSlotInputDTO
 from src.pokemon_team_maker.repositories.edit_team_repository import EditTeamRepository
-from src.pokemon_team_maker.services.edit_team_service import EditTeamService
-from .decorators import request_filter, rate_limiter, LoginPayloadFilter, SignupPayloadFilter
+from src.pokemon_team_maker.services.edit_team_service import EditTeamService, SaveStatus
+from .decorators import request_filter, rate_limiter, LoginPayloadFilter, SignupPayloadFilter, EditTeamPayloadFilter
 from .session_auth import login_user, logout_user, login_required
 from .app_logging import AppLogger
 from .rate_limiter import RateLimiter
@@ -150,6 +151,46 @@ def post_signup(payload: SignupPayloadFilter):
             return render_template("signup.html", error="An issue has occurred. Please try again."), 500
 
 
+@bp.post("/team/edit")
+@login_required
+@request_filter(EditTeamPayloadFilter, "json", error_message="Invalid Pokemon Data")
+def save_edit_team(payload: EditTeamPayloadFilter):
+    user_id = session["user_id"]
+    SessionLocal = current_app.extensions["session_factory"]
+    edit_team_service = current_app.extensions["edit_team_service"]
+    team = EditTeamInputDTO(
+        slots=tuple(
+            TeamSlotInputDTO(
+                slot_number=slot.slot_number,
+                pokemon_id=slot.pokemon_id,
+                ability_id=slot.ability_id,
+                nature_id=slot.nature_id,
+                moves=slot.moves,
+                stats=PokemonStatBlockDTO(
+                    hp=slot.stats.hp,
+                    attack=slot.stats.attack,
+                    defense=slot.stats.defense,
+                    special_attack=slot.stats.special_attack,
+                    special_defense=slot.stats.special_defense,
+                    speed=slot.stats.speed,
+                ),
+            )
+            for slot in payload.slots
+        )
+    )
+    with SessionLocal() as db_session:
+        result = edit_team_service.save_user_team(db_session, user_id, team)
+    match result.status:
+        case SaveStatus.SAVED:
+            logger.info("user_team_save_success user_id=%s", user_id)
+            return redirect(url_for(".get_user_profile")), 302
+        case SaveStatus.INVALID:
+            logger.warning("user_team_save_invalid_failure user_id=%s", user_id)
+            return {"error": "Team data is invalid"}, 400
+        case SaveStatus.DB_ERROR:
+            logger.warning("user_team_save_db_error user_id=%s", user_id)
+            return {"error": "An error has occurred"}, 500
+
 
 @bp.post("/login")
 @request_filter(
@@ -163,7 +204,6 @@ def post_login(payload: LoginPayloadFilter):
     client_ip = request.remote_addr or "unknown ip"
     SessionLocal = current_app.extensions["session_factory"]
     auth_service = current_app.extensions["auth_service"]
-
     with SessionLocal() as db_session:
         result = auth_service.authenticate(
             db_session,

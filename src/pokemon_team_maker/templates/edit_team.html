@@ -25,17 +25,21 @@
             <span class="total">{{ total }}</span>
         </div>
         {% endmacro %}
+
         {% macro card(slot, view) %}
         <fieldset class="team-card" data-slot="{{slot.slot_number}}" data-budget="{{slot.stat_budget}}">
             <h3>Slot {{slot.slot_number}}</h3>
 
-            <label>Pokemon:
-                <select class="pokemon">
-                    {% for option in view.pokemon_options%}
-                    <option value="{{option.id}}">{{option.name}}</option>
-                    {% endfor %}
-                </select>
-            </label>
+            <select class="pokemon">
+                <option value="" {% if not slot.pokemon %}selected{% endif %}>— None —</option>
+                {% for option in view.pokemon_options %}
+                <option value="{{ option.id }}"
+                        {% if slot.pokemon and option.id == slot.pokemon.id %}selected{% endif %}>
+                    {{ option.name }}
+                </option>
+                {% endfor %}
+            </select>
+
             <div class="slot-card" {% if not slot.pokemon %} hidden {% endif %}>
                 <img class="sprite" {% if slot.pokemon and slot.pokemon.sprite_path %}src="{{ url_for('static', filename=slot.pokemon.sprite_path) }}"{% endif %}>
                 <label>Ability:
@@ -48,7 +52,7 @@
                     </select>
                 </label>
 
-                <label class="nature">Nature:
+                <label>Nature:
                     <select class="nature">
                         {% for nature in view.natures %}
                         <option value="{{ nature.id }}" {% if nature.id == slot.nature_id %}selected{% endif %}>
@@ -127,7 +131,9 @@
                     {{ card(slot, view) }}
                     {% endfor %}
                 </div>
+                <p class="save-error" hidden></p>
                 <button type="submit">Save team</button>
+                <button type="button" id="cancel-button">Cancel</button>
             </form>
         </main>
 </body>

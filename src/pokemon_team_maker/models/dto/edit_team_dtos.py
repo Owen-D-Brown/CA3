@@ -175,3 +175,16 @@ class EditTeamDTO:
     slots: tuple[TeamSlotDTO, ...]
     natures: tuple[PokemonNatureDTO, ...]
     pokemon_options: tuple[PokemonOptionsDTO, ...]
+
+@dataclass(frozen=True)
+class TeamSlotInputDTO:
+    slot_number: int
+    pokemon_id: int
+    ability_id: int
+    nature_id: int
+    moves: tuple[int, ...]
+    stats: PokemonStatBlockDTO
+
+@dataclass(frozen=True)
+class EditTeamInputDTO:
+    slots: tuple[TeamSlotInputDTO, ...]
