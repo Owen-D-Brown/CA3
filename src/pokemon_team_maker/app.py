@@ -8,6 +8,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from src.pokemon_team_maker.models.dto.edit_team_dtos import EditTeamInputDTO, PokemonStatBlockDTO, TeamSlotInputDTO
+from src.pokemon_team_maker.models.user_model import User
 from src.pokemon_team_maker.repositories.edit_team_repository import EditTeamRepository
 from src.pokemon_team_maker.services.edit_team_service import EditTeamService, SaveStatus
 from .decorators import request_filter, rate_limiter, LoginPayloadFilter, SignupPayloadFilter, EditTeamPayloadFilter
@@ -18,7 +19,7 @@ from .repositories.login_attempts_repository import LoginRepository
 from .repositories.team_pokemon_repository import TeamPokemonRepository
 from .repositories.users_repository import UsersRepository
 from .services.auth_service import AuthService, AuthStatus, RegisterStatus
-from .services.user_profile_service import UserProfileService
+from .services.user_profile_service import UserProfileService, UserStatus
 
 bp = Blueprint("main", __name__)
 logger = AppLogger("pokemon_team_maker")
@@ -87,6 +88,23 @@ def get_team_pokemon(pokemon_id):
     if dto is None:
         return {"error": "Pokemon not found."}, 404
     return asdict(dto)
+
+@bp.get("/view/<username>")
+def get_view_user_team(username):
+    SessionLocal = current_app.extensions["session_factory"]
+    profile_service = current_app.extensions["profile_service"]
+    with SessionLocal() as db_session:
+        result, user = profile_service.get_by_username(db_session, username)
+        match result.status:
+            case UserStatus.INVALID:
+                abort(403)
+            case UserStatus.PRIVATE:
+                abort(403)
+            case UserStatus.PUBLIC:
+                profile = profile_service.get_profile(db_session, user.id)
+                return render_template("view_user_team.html", username=user.username, team=profile.team)
+            case _:
+                abort(404)
 
 @bp.get("/profile")
 @login_required

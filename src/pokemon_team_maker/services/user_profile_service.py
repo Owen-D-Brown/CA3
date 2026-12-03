@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from enum import Enum, auto
 
 from sqlalchemy.orm import Session
 
@@ -24,6 +25,15 @@ class ProfileView:
     user: UserProfile
     team: tuple[TeamMember, ...]
 
+class UserStatus(Enum):
+    PUBLIC = auto()
+    PRIVATE = auto()
+    INVALID = auto()
+
+@dataclass(frozen=True)
+class UserResult:
+    status: UserStatus
+
 class UserProfileService:
 
     def __init__(self, user_dao: UsersRepository, team_dao: TeamPokemonRepository) -> None:
@@ -47,3 +57,12 @@ class UserProfileService:
             UserProfile(user.id, user.username, user.is_public),
             team
         )
+
+    def get_by_username(self, db: Session, username: str) -> tuple[UserResult, UserProfile | None]:
+        user = self.user_dao.get_by_username(db, username)
+        if user is None:
+            return UserResult(UserStatus.INVALID), None
+        elif not user.is_public:
+            return UserResult(UserStatus.PRIVATE), None
+        else:
+            return UserResult(UserStatus.PUBLIC), UserProfile(id=user.id, username=user.username, is_public=user.is_public)

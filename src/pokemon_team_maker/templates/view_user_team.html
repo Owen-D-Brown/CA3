@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ username }}'s Team</title>
+</head>
+<body>
+<main>
+    <h1>{{ username }}</h1>
+
+    <h2>Team</h2>
+    <ul>
+        {% for member in team %}
+        <li>
+            <span>Slot {{ member.slot_number }}:</span>
+            {% if member.sprite_path %}
+            <img src="{{ url_for('static', filename=member.sprite_path) }}" alt="{{ member.name }}">
+            {% endif %}
+            <span>{{ member.name }} (#{{ member.pokedex_number }})</span>
+        </li>
+        {% else %}
+        <li>No Pokemon selected.</li>
+        {% endfor %}
+    </ul>
+
+    <form method="get" action="{{ url_for('main.landing_page') }}">
+        <button type="submit">Home</button>
+    </form>
+</main>
+</body>
+</html>
