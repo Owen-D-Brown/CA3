@@ -242,5 +242,9 @@ def post_login(payload: LoginPayloadFilter):
             logger.warning("login_failure username=%s source_ip=%s", payload.username, client_ip)
             return render_template("login.html", error="Invalid username or password"), 401
 
+@bp.app_errorhandler(404)
+def not_found(error):
+    return render_template("not_found.html", path=request.path), 404
+
 if __name__ == "__main__":
     create_app().run(debug=True)
