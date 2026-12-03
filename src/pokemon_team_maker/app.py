@@ -78,13 +78,13 @@ def edit_team():
 
     return render_template("edit_team.html", view=edit_team_slots)
 
-@bp.get("/team/edit/pokemon/<int:pokemon_id>")
+@bp.get("/team/edit/pokemon/<pokemon_id>")
 @login_required
 def get_team_pokemon(pokemon_id):
     SessionLocal = current_app.extensions["session_factory"]
     edit_team_service = current_app.extensions["edit_team_service"]
     with SessionLocal() as db_session:
-            dto = edit_team_service.get_pokemon_dto(db_session, pokemon_id)
+            dto = edit_team_service.get_pokemon_dto_injection(db_session, pokemon_id)
     if dto is None:
         return {"error": "Pokemon not found."}, 404
     return asdict(dto)

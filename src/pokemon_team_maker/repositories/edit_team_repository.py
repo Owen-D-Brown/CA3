@@ -11,7 +11,7 @@ WHERE pm.pokemon_id = ?;
 """
 from collections import defaultdict
 
-from sqlalchemy import select, delete
+from sqlalchemy import select, delete, text
 from sqlalchemy.orm import Session
 
 from src.pokemon_team_maker.models.ability_model import Ability
@@ -93,11 +93,31 @@ class EditTeamRepository:
         return {pokemon.id: pokemon for pokemon in session.scalars(stmt)}
 
 
-        abilities = self.dao.get_abilities_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
-        moves = self.dao.get_moves_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
-        return self._generate_pokemon_dto(mon, abilities, moves)
-
     def replace_all_members_for_user(self, session: Session, user_id: int, rows: list[TeamPokemon]) -> None:
         session.execute(delete(TeamPokemon).where(TeamPokemon.user_id == user_id))
         session.add_all(rows)
         session.flush()
+
+    # Python isn't type checked, so pokemon_id: int isn't enforced.
+    def get_pokemon_by_id_unsafe(self, session: Session, pokemon_id: int) -> Pokemon | None:
+        row = session.execute(
+            text(f"SELECT * FROM pokemon WHERE id = {pokemon_id}")
+        ).mappings().first()
+
+        if row is None:
+            return None
+
+        return Pokemon(
+            id=row["id"],
+            name=row["name"],
+            pokedex_number=row["pokedex_number"],
+            sprite_path=row["sprite_path"],
+            type_1=row["type_1"],
+            type_2=row["type_2"],
+            hp=row["hp"],
+            attack=row["attack"],
+            defense=row["defense"],
+            special_attack=row["special_attack"],
+            special_defense=row["special_defense"],
+            speed=row["speed"],
+        )

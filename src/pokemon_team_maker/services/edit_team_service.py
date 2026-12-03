@@ -137,6 +137,17 @@ class EditTeamService:
         moves = self.dao.get_moves_for_pokemon_ids(session, {pokemon_id}).get(pokemon_id, [])
         return self._generate_pokemon_dto(mon, abilities, moves)
 
+
+    def get_pokemon_dto_injection(self, session: Session, pokemon_id: int):
+        mon = self.dao.get_pokemon_by_id_unsafe(session, pokemon_id)
+        if mon is None:
+            return None
+
+        abilities = self.dao.get_abilities_for_pokemon_ids(session, {mon.id}).get(mon.id, [])
+        moves = self.dao.get_moves_for_pokemon_ids(session, {mon.id}).get(mon.id, [])
+        return self._generate_pokemon_dto(mon, abilities, moves)
+
+
     def _is_legal(self, session: Session, team: EditTeamInputDTO) -> bool:
         if not team.slots:
             return True
