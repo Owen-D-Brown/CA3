@@ -241,5 +241,26 @@ def post_login(payload: LoginPayloadFilter):
             logger.warning("login_failure username=%s source_ip=%s", payload.username, client_ip)
             return render_template("login.html", error="Invalid username or password"), 401
 
+
+@bp.after_request
+def add_sec_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    response.headers['Content-Security-Policy'] = (
+        "default-src 'self'; "
+        "script-src 'self'; "
+        "style-src 'self'; "
+        "img-src 'self' data:; "
+        "object-src 'none'; "
+        "base-uri 'self'; "
+        "form-action 'self'; "
+        "frame-ancestors 'none'"
+    )
+    response.headers.pop('Server', None)
+
+    return response
+
+# Listen on all interface's port 5000
 if __name__ == "__main__":
-    create_app().run(debug=True)
+    create_app().run(debug=False)

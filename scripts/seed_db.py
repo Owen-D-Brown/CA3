@@ -43,3 +43,4 @@ def seed_db(db_path=DB_PATH):
             print(f"{table}: {len(rows)} rows")
 
     print(f"done: {db_path}")
+
