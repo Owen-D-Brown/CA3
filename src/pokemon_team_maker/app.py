@@ -1,3 +1,4 @@
+import secrets
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -30,8 +31,7 @@ csrf = CSRFProtect()
 
 def create_app(database_url: str = "sqlite:///database.db", signup_attempts: int = 5, signup_window_seconds: float = 300.0, login_attempts: int = 5, login_window_seconds: float = 60.0) -> Flask:
     app = Flask(__name__)
-    app.secret_key = "replace-in-prod"
-
+    app.secret_key = secrets.token_hex(32)
     engine = create_engine(database_url)
     app.extensions["session_factory"] = sessionmaker(bind=engine, expire_on_commit=False)
     app.extensions["rate_limiters"] = {
