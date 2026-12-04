@@ -49,6 +49,7 @@ class TeamStatsFilter(BaseModel):
             raise ValueError("stat budget overrun")
         return self
 
+# No regex pattern enforced on nickname
 class TeamSlotFilter(BaseModel):
     slot_number: int = Field(ge=1, le=6)
     pokemon_id: int = Field(gt=0)

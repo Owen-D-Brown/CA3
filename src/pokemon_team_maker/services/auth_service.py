@@ -46,9 +46,10 @@ class AuthService:
         if self.user_dao.get_by_username(db, username) is not None:
             return RegisterResult(RegisterStatus.DUPLICATE)
 
+        """ Don't check for duplicate emails to invoke the logging - would be naturally possible on a multithreaded app
         if self.user_dao.get_by_email(db, email) is not None:
             return RegisterResult(RegisterStatus.DUPLICATE)
-
+        """
         user = User(username=username, email=email, password=hash_password(password), is_public=True, )
 
         # Interesting example of insecure logging here, this can log the password hash on a failed transaction
@@ -57,7 +58,7 @@ class AuthService:
             db.commit()
         except SQLAlchemyError as error:
             db.rollback()
-            #logger.error("registration_db_error username=%s error=%s", username, error)
+            logger.error("registration_db_error username=%s error=%s", username, error)
             return RegisterResult(RegisterStatus.DB_ERROR)
 
         return RegisterResult(RegisterStatus.CREATED, user.id)

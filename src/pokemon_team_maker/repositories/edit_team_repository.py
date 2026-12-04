@@ -38,9 +38,6 @@ class EditTeamRepository:
     def get_all_pokemon(self, session: Session):
         return list(session.scalars(select(Pokemon).order_by(Pokemon.pokedex_number)))
 
-    def get_pokemon_by_id(self, session: Session, pokemon_id: int):
-        return session.get(Pokemon, pokemon_id)
-
     def get_natures(self, session: Session):
         return list(session.scalars(select(Nature).order_by(Nature.name)))
 
@@ -97,6 +94,9 @@ class EditTeamRepository:
         session.execute(delete(TeamPokemon).where(TeamPokemon.user_id == user_id))
         session.add_all(rows)
         session.flush()
+
+    def get_pokemon_by_id(self, session: Session, pokemon_id: int):
+        return session.get(Pokemon, pokemon_id)
 
     # Python isn't type checked, so pokemon_id: int isn't enforced.
     def get_pokemon_by_id_unsafe(self, session: Session, pokemon_id: int) -> Pokemon | None:
