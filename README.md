@@ -24,8 +24,8 @@ python -m src.pokemon_team_maker.app
 ### Run tests from the virtual environment
 
 ```aiignore
-pytest tests/ct                  # component tests
-pytest tests/pw                  # browser tests
-pytest                           # everything
-pytest -v --headed               # everything verbose
+python -m pytest tests/ct                  # component tests
+python -m pytest tests/pw                  # browser tests
+python -m pytest                           # everything
+python -m pytest -v --headed               # everything verbose
 ```
